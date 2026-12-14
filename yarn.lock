@@ -4740,6 +4740,7 @@ __metadata:
     quickjs-emscripten: "npm:^0.31.0"
     react: "npm:^19.2.0"
     react-dom: "npm:^19.2.0"
+    react-draggable: "npm:^4.5.0"
     react-joyride: "npm:^3.1.0"
     react-mosaic-component: "npm:^6.1.1"
     react-rnd: "npm:^10.5.2"
