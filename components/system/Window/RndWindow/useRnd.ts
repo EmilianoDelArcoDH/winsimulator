@@ -1,5 +1,4 @@
 import { type Props, type RndResizeCallback } from "react-rnd";
-import { type DraggableEventHandler } from "react-draggable";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import rndDefaults, {
   RESIZING_DISABLED,
@@ -70,7 +69,7 @@ const useRnd = (id: string): Props => {
     },
     []
   );
-  const onDragStop: DraggableEventHandler = useCallback(
+  const onDragStop: NonNullable<Props["onDragStop"]> = useCallback(
     (_event, { x, y }) => {
       enableIframeCapture();
 
