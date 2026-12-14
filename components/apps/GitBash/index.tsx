@@ -25,6 +25,7 @@ import {
 } from "utils/pagesRuntime";
 import { translateActivityText } from "utils/activityI18n";
 import { getActiveLanguage } from "utils/i18n";
+import { activityCommandSucceeded } from "utils/activityCommandResult";
 
 const HISTORY_KEY = "gitbash_history";
 const GIT_CONFIG_KEY = "gitbash_global_config";
@@ -541,13 +542,19 @@ const GitBash: React.FC<ComponentProcessProps> = ({ id }) => {
   }, [lines]);
 
   const runCommand = useCallback(
-    async (command: string): Promise<void> => {
+    async (
+      command: string
+    ): Promise<{ output: string[]; succeeded: boolean }> => {
       const fileSystem = fsRef.current;
       const currentCwd = cwdRef.current;
       const args = parseArgs(command.trim());
       const cmd = args[0] || "";
       const params = args.slice(1);
-      const print = (message: string): void => appendLine(message);
+      const output: string[] = [];
+      const print = (message: string): void => {
+        output.push(message);
+        appendLine(message);
+      };
       const resolvePath = (value: string): string => {
         if (!value || value === "~") return HOME;
         if (value === "-") return previousCwdRef.current;
@@ -586,6 +593,18 @@ const GitBash: React.FC<ComponentProcessProps> = ({ id }) => {
             tags: {},
             tracked: new Set(),
           };
+          const activity = getActivityById(getCurrentActivityId());
+          const workspace = activity?.data.workspace as
+            | { rootPath?: string; git?: { remotes?: Record<string, string> } }
+            | undefined;
+
+          if (workspace?.rootPath && normalizePath(workspace.rootPath) === normalizePath(repoRoot)) {
+            gitRepos.current[repoRoot].remotes = { ...workspace.git?.remotes };
+
+            if (activity?.id === "sch_git_c04_a06") {
+              gitRepos.current[repoRoot].pendingPulls = createCssPullLabSeed().pendingPulls;
+            }
+          }
         }
 
         if (
@@ -2306,6 +2325,10 @@ const GitBash: React.FC<ComponentProcessProps> = ({ id }) => {
 
         print(`Error: ${message}`);
       }
+      return {
+        output,
+        succeeded: activityCommandSucceeded(command, output),
+      };
     },
     [appendLine, historyEntries, open]
   );
@@ -2329,14 +2352,19 @@ const GitBash: React.FC<ComponentProcessProps> = ({ id }) => {
           },
         })
       );
+    }
+
+    const commandCwd = cwdRef.current;
+    const result = await runCommand(command);
+    if (trimmedCommand) {
       trackActivityEvent({
         command: trimmedCommand,
-        cwd: cwdRef.current,
+        cwd: commandCwd,
+        output: result.output,
+        succeeded: result.succeeded,
         type: "commandExecuted",
       });
     }
-
-    await runCommand(command);
   }, [appendLine, input, prompt, pushHistory, runCommand]);
 
   const onInputKeyDown = useCallback(

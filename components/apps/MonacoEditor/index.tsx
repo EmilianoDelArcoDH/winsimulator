@@ -46,6 +46,7 @@ import {
   updatePublishedSite,
 } from "utils/pagesRuntime";
 import { DEFAULT_TEXT_FILE_SAVE_PATH, DESKTOP_PATH } from "utils/constants";
+import { activityCommandSucceeded } from "utils/activityCommandResult";
 import { getMimeType } from "utils/functions";
 
 type ExplorerEntry = {
@@ -1754,12 +1755,6 @@ function example() {
       terminalHistoryCursorRef.current = -1;
       terminalHistoryDraftRef.current = "";
 
-      trackActivityEvent({
-        command,
-        cwd: terminalCwd,
-        type: "commandExecuted",
-      });
-
       if (command === "clear") {
         setTerminalHistory([]);
         setTerminalInput("");
@@ -1926,7 +1921,10 @@ function example() {
             }
           );
 
-          if (gitSubCommand === "push") {
+          if (
+            gitSubCommand === "push" &&
+            activityCommandSucceeded(command, nextLines.slice(1))
+          ) {
             const publishedSites = getPublishedSitesBySourceRoot(terminalCwd);
 
             if (publishedSites.length > 0) {
@@ -1998,6 +1996,14 @@ function example() {
       } else {
         nextLines.push(`Command not found: ${command}`);
       }
+
+      trackActivityEvent({
+        command,
+        cwd: terminalCwd,
+        output: nextLines.slice(1),
+        succeeded: activityCommandSucceeded(command, nextLines.slice(1)),
+        type: "commandExecuted",
+      });
 
       setTerminalHistory((currentHistory) => [
         ...currentHistory,

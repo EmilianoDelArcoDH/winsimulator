@@ -1,0 +1,360 @@
+{
+  "en": {
+    "sch_pages_c03_a01": [
+      "Finish and save the HTML, CSS, and JavaScript, then test the button locally.",
+      "Initialize Git, stage the project, and create the first commit.",
+      "Add `origin`, push `main`, publish with `pages publish demo-final`, and check the live site.",
+      "Update the JavaScript message and a CSS color, then commit and push again.",
+      "Confirm the same Pages URL shows the update and save it in `url-demo.txt`."
+    ],
+    "sch_git_c01_a01": [
+      "Read all the situations before sorting them.",
+      "Choose version control for commit history, authorship, comparing changes, and working together without overwriting changes.",
+      "Choose the file-copy scenario for scattered copies, unclear latest versions, and folders named by day.",
+      "Write at least two explanations of 20 characters each in your own words."
+    ],
+    "sch_git_c01_a02": [
+      "Read each statement and decide whether it describes a local tool or an online service.",
+      "Put local history, commits, branches, merges, and restoring versions under Git.",
+      "Put remote hosting, online collaboration, and pull requests under GitHub.",
+      "Explain in at least 30 characters that Git works locally and GitHub hosts repositories online."
+    ],
+    "sch_git_c01_a03": [
+      "Place the initial project first and the stable release last; the three middle changes can be in any order.",
+      "Choose a change that could have caused a problem.",
+      "Explain in at least 30 characters how that specific change could affect contact details, the form, or button styling."
+    ],
+    "sch_git_c01_a04": [
+      "Identify that two people edited the same line and check the conflict box.",
+      "Choose whether to keep one version or combine the ideas.",
+      "In at least 40 characters, explain why that choice resolves the conflict or how the team would agree on the result."
+    ],
+    "sch_git_c02_a00": [
+      "Open Git Bash and set your name with `git config --global user.name`.",
+      "Set a valid email address with `git config --global user.email`.",
+      "Validate after both values are configured. Repository initialization belongs to the next activity."
+    ],
+    "sch_git_c02_a01": [
+      "In Git Bash, create `miProyecto` with `mkdir` and enter it with `cd miProyecto`.",
+      "Create `index.html`, `style.css`, and `app.js` with `touch`.",
+      "Run `git init` inside the project folder. Use `git status` if you want to check its location."
+    ],
+    "sch_git_c02_a02": [
+      "Enter `miProyecto` and change both `index.html` and `style.css`.",
+      "Run `git status`, then stage only `index.html` with `git add index.html`.",
+      "Run `git status` again to confirm `style.css` is still unstaged.",
+      "Commit `index.html` with a clear message, leaving `style.css` out of the commit."
+    ],
+    "sch_git_c02_a03": [
+      "Use the already initialized `/repo` project and change a web file.",
+      "Stage the intended web files without adding temporary files.",
+      "Commit with `git commit -m` and a specific message that names what changed. Avoid vague messages such as `fix` or `update`."
+    ],
+    "sch_git_c02_a04": [
+      "In `/miProyecto`, edit a web file and inspect the changes with `git status`.",
+      "Stage the files you intend to commit by name; keep `notes.tmp` out of staging.",
+      "Create a commit with a clear message and confirm the temporary file was not included."
+    ],
+    "sch_git_c03_a01": [
+      "Run `git log` and read the most recent commit at the top.",
+      "Copy its author name without the email address and its commit message into the form.",
+      "Match the values shown in the log before validating."
+    ],
+    "sch_git_c03_a02": [
+      "Make the two requested commits, then run `git log --oneline`.",
+      "Copy the first two lines into the matching fields, including each hash and message.",
+      "Use the actual lines from your repository; a valid-looking hash by itself is not enough."
+    ],
+    "sch_git_c03_a03": [
+      "Change the heading in `index.html` to `Updated title` and save the file.",
+      "Run `git diff` before staging or committing.",
+      "Copy the second added line exactly: `+<html><body><h1>Updated title</h1></body></html>`."
+    ],
+    "sch_git_c03_a04": [
+      "Run `git log --oneline` to find the commit that introduced the heading spacing problem.",
+      "Inspect that commit with `git show <hash>`.",
+      "Enter the same commit hash in the form and explain what changed in at least 30 characters."
+    ],
+    "sch_git_c04_a01": [
+      "In `/repo`, run `git remote add origin https://github.com/estudiante/remote-setup.git`.",
+      "Run `git remote -v` and confirm that `origin` points to that exact URL."
+    ],
+    "sch_git_c04_a02": [
+      "From the `main` branch, run `git push -u origin main` to set the upstream branch.",
+      "Confirm `main` tracks `origin/main`.",
+      "Run a second push using only `git push`, with no arguments."
+    ],
+    "sch_git_c04_a03": [
+      "Run `git pull` to bring in the remote change before working locally.",
+      "Edit and save `index.html`, then inspect it with `git status`.",
+      "Stage `index.html`, commit it with a descriptive message, and run `git push`.",
+      "Validate when the local and remote repositories are in sync."
+    ],
+    "sch_git_c04_a04": [
+      "Pull the latest remote changes before editing or pushing.",
+      "Make and save a local change, then inspect the working tree with `git status`.",
+      "Stage the intended file, create a commit with a meaningful message, and push it.",
+      "Confirm the remote has the new commit."
+    ],
+    "sch_git_c04_a05": [
+      "Run `git clone https://github.com/winsim-labs/css-pull-lab.git`.",
+      "Enter `css-pull-lab` and run `ls`.",
+      "Check that the cloned project contains `styles.css`."
+    ],
+    "sch_git_c04_a06": [
+      "Enter `css-pull-lab` and run `git pull`.",
+      "Run `cat styles.css` to inspect the updated CSS.",
+      "Validate after the remote content has arrived."
+    ],
+    "sch_git_c04_a07": [
+      "Clone `https://github.com/winsim-labs/css-pull-lab.git` and enter `css-pull-lab`.",
+      "Run `git pull` to get the latest changes.",
+      "Check the CSS with `cat styles.css`."
+    ],
+    "sch_publish_c01_a01": [
+      "Explore the starter project in Visual Studio Code.",
+      "Edit `propuesta-estructura.txt` to propose `index.html` at the root, CSS in `css/`, JavaScript in `js/`, and images in `img/`.",
+      "Put each proposed path on its own line and save the file."
+    ],
+    "sch_publish_c01_a02": [
+      "Inspect the starter files and keep `index.html`.",
+      "Mark `notas.txt`, `prueba-layout-viejo.html`, and `copia_final_ahora_si.png` for removal.",
+      "In `plan-limpieza.txt`, explain what to keep and remove based on what the site needs, then save it."
+    ],
+    "sch_publish_c01_a03": [
+      "Open `index.html` and find paths tied to a specific computer.",
+      "Use relative paths for the stylesheet, image, and script: `css/estilos.css`, `img/logo.png`, and `js/app.js`.",
+      "Save `index.html` and confirm no local drive or user path remains."
+    ],
+    "sch_publish_c01_a04": [
+      "Inspect filenames with spaces, unusual capitalization, accents, or special characters.",
+      "In `renombres-sugeridos.txt`, propose `mi-foto-final.png`, `banner-home.png`, and `estilos-finales.css`.",
+      "Save the filename plan."
+    ],
+    "sch_publish_c01_a05": [
+      "Review the project and open `checklist-previo.txt`.",
+      "Mark the checks for structure, unnecessary files, paths, navigation, and site clarity with `[x]`.",
+      "Save the completed checklist."
+    ],
+    "sch_pages_c01_a01": [
+      "Inspect the starter site in Visual Studio Code without changing its site files.",
+      "In `estado-previo.txt`, state whether it is ready to publish and what still needs checking.",
+      "Mention relevant items such as `index.html`, relative paths, images, or unnecessary files, then save."
+    ],
+    "sch_pages_c01_a02": [
+      "Open the project folder and its terminal in Visual Studio Code.",
+      "Run `git init`, then `git add .` to stage the project.",
+      "Create a descriptive commit, such as `git commit -m \"Prepare site for publishing\"`."
+    ],
+    "sch_pages_c01_a03": [
+      "From the project folder, run `pages publish mi-sitio`.",
+      "Open the generated Pages URL in the built-in browser.",
+      "Copy the `https://estudiante.pages.dev/...` URL into `url-publica.txt` and save it."
+    ],
+    "sch_pages_c01_a04": [
+      "Publish the site with Pages and open its URL.",
+      "In `checklist-post-publicacion.txt`, mark that the URL works, images load, and styles apply.",
+      "Also check an internal link or test on a phone, then save the checklist."
+    ],
+    "sch_pages_c02_a01": [
+      "Open `index.html` in Visual Studio Code.",
+      "Change the heading to exactly `<h1>Updated site</h1>`.",
+      "Save the file before validating."
+    ],
+    "sch_pages_c02_a02": [
+      "Add `Changes ready to publish` inside the `body` in `index.html` and save it.",
+      "Initialize Git if needed, then run `git add .`.",
+      "Commit the change with a descriptive message."
+    ],
+    "sch_pages_c02_a03": [
+      "Run `pages publish ciclo-pages` first to publish the initial version.",
+      "Change the heading in `index.html` to `Republished site` and save it.",
+      "The repository and `origin` are ready: run `git add index.html`, commit the change, and run `git push`.",
+      "Check the updated site at the same URL and save it in `url-republicada.txt`."
+    ],
+    "sch_pages_c02_a04": [
+      "Inspect the project without changing its site files.",
+      "In `reporte-errores.txt`, explain why an edit might not appear online, such as a missing commit, push, or browser cache.",
+      "Explain how to check the published page, then save the report."
+    ]
+  },
+  "pt": {
+    "sch_pages_c03_a01": [
+      "Conclua e salve o HTML, o CSS e o JavaScript. Teste o botão localmente.",
+      "Inicialize o Git, adicione os arquivos ao staging e crie o primeiro commit.",
+      "Configure o `origin`, envie a branch `main`, publique com `pages publish demo-final` e confira o site.",
+      "Atualize a mensagem do JavaScript e uma cor do CSS. Depois, faça outro commit e push.",
+      "Confirme a atualização na mesma URL do Pages e salve-a em `url-demo.txt`."
+    ],
+    "sch_git_c01_a01": [
+      "Leia todas as situações antes de classificá-las.",
+      "Escolha controle de versão para histórico de commits, autoria, comparação de alterações e colaboração sem sobrescrever o trabalho alheio.",
+      "Escolha o cenário de cópias de arquivos para versões espalhadas, pastas por data e dúvidas sobre qual é a versão mais recente.",
+      "Escreva pelo menos duas justificativas de 20 caracteres cada, com suas palavras."
+    ],
+    "sch_git_c01_a02": [
+      "Leia cada afirmação e identifique se ela descreve uma ferramenta local ou um serviço online.",
+      "Classifique histórico local, commits, branches, merges e recuperação de versões como Git.",
+      "Classifique hospedagem remota, colaboração online e pull requests como GitHub.",
+      "Explique em pelo menos 30 caracteres que o Git funciona localmente e o GitHub hospeda repositórios online."
+    ],
+    "sch_git_c01_a03": [
+      "Coloque o projeto inicial em primeiro lugar e a publicação estável por último. As três alterações intermediárias podem ficar em qualquer ordem.",
+      "Escolha uma alteração que poderia ter causado um problema.",
+      "Explique em pelo menos 30 caracteres como ela poderia afetar o contato, o formulário ou o estilo do botão."
+    ],
+    "sch_git_c01_a04": [
+      "Identifique que duas pessoas alteraram a mesma linha e marque a caixa de conflito.",
+      "Escolha entre manter uma versão ou combinar as ideias.",
+      "Em pelo menos 40 caracteres, explique como a escolha resolve o conflito ou como a equipe chegaria a um acordo."
+    ],
+    "sch_git_c02_a00": [
+      "Abra o Git Bash e configure seu nome com `git config --global user.name`.",
+      "Configure um e-mail válido com `git config --global user.email`.",
+      "Valide após configurar os dois dados. A inicialização do repositório fica para a próxima atividade."
+    ],
+    "sch_git_c02_a01": [
+      "No Git Bash, crie `miProyecto` com `mkdir` e entre na pasta com `cd miProyecto`.",
+      "Crie `index.html`, `style.css` e `app.js` com `touch`.",
+      "Execute `git init` dentro da pasta do projeto. Se quiser, confira o local com `git status`."
+    ],
+    "sch_git_c02_a02": [
+      "Entre em `miProyecto` e altere `index.html` e `style.css`.",
+      "Execute `git status` e adicione somente `index.html` ao staging com `git add index.html`.",
+      "Execute `git status` de novo para confirmar que `style.css` ainda não foi adicionado ao staging.",
+      "Faça um commit com uma mensagem clara, sem incluir `style.css`."
+    ],
+    "sch_git_c02_a03": [
+      "Use o projeto `/repo`, que já foi inicializado, e altere um arquivo do site.",
+      "Adicione ao staging os arquivos necessários, sem incluir arquivos temporários.",
+      "Faça o commit com `git commit -m` e uma mensagem específica sobre a alteração. Evite mensagens vagas como `fix` ou `update`."
+    ],
+    "sch_git_c02_a04": [
+      "Em `/miProyecto`, edite um arquivo do site e confira as alterações com `git status`.",
+      "Adicione ao staging apenas os arquivos desejados, indicando seus nomes. Deixe `notes.tmp` de fora.",
+      "Crie um commit com uma mensagem clara e confirme que o arquivo temporário não foi incluído."
+    ],
+    "sch_git_c03_a01": [
+      "Execute `git log` e leia o commit mais recente no início da lista.",
+      "Copie para o formulário o nome do autor, sem o e-mail, e a mensagem do commit.",
+      "Confira se os dados correspondem ao histórico antes de validar."
+    ],
+    "sch_git_c03_a02": [
+      "Crie os dois commits pedidos e execute `git log --oneline`.",
+      "Copie as duas primeiras linhas para os campos correspondentes, incluindo hash e mensagem.",
+      "Use as linhas reais do repositório; um hash com formato válido não basta."
+    ],
+    "sch_git_c03_a03": [
+      "Altere o título de `index.html` para `Título atualizado` e salve o arquivo.",
+      "Execute `git diff` antes de adicionar arquivos ao staging ou fazer commit.",
+      "Copie exatamente a segunda linha adicionada: `+<html><body><h1>Título atualizado</h1></body></html>`."
+    ],
+    "sch_git_c03_a04": [
+      "Execute `git log --oneline` e encontre o commit que introduziu o problema de espaçamento no título.",
+      "Inspecione esse commit com `git show <hash>`.",
+      "Informe o mesmo hash no formulário e explique a alteração em pelo menos 30 caracteres."
+    ],
+    "sch_git_c04_a01": [
+      "Em `/repo`, execute `git remote add origin https://github.com/estudiante/remote-setup.git`.",
+      "Execute `git remote -v` e confirme que `origin` aponta exatamente para essa URL."
+    ],
+    "sch_git_c04_a02": [
+      "Na branch `main`, execute `git push -u origin main` para configurar a branch upstream.",
+      "Confirme que `main` acompanha `origin/main`.",
+      "Faça um segundo envio usando apenas `git push`, sem argumentos."
+    ],
+    "sch_git_c04_a03": [
+      "Execute `git pull` para receber a alteração remota antes de trabalhar localmente.",
+      "Edite e salve `index.html`. Depois, confira o estado com `git status`.",
+      "Adicione `index.html` ao staging, faça um commit com uma mensagem descritiva e execute `git push`.",
+      "Valide quando os repositórios local e remoto estiverem sincronizados."
+    ],
+    "sch_git_c04_a04": [
+      "Receba as últimas alterações remotas antes de editar ou enviar seus arquivos.",
+      "Faça e salve uma alteração local. Confira os arquivos com `git status`.",
+      "Adicione o arquivo desejado ao staging, crie um commit com uma mensagem clara e faça push.",
+      "Confirme que o remoto recebeu o novo commit."
+    ],
+    "sch_git_c04_a05": [
+      "Execute `git clone https://github.com/winsim-labs/css-pull-lab.git`.",
+      "Entre em `css-pull-lab` e execute `ls`.",
+      "Confira se o projeto clonado contém `styles.css`."
+    ],
+    "sch_git_c04_a06": [
+      "Entre em `css-pull-lab` e execute `git pull`.",
+      "Execute `cat styles.css` para inspecionar o CSS atualizado.",
+      "Valide depois que o conteúdo remoto for recebido."
+    ],
+    "sch_git_c04_a07": [
+      "Clone `https://github.com/winsim-labs/css-pull-lab.git` e entre em `css-pull-lab`.",
+      "Execute `git pull` para receber as atualizações.",
+      "Confira o CSS com `cat styles.css`."
+    ],
+    "sch_publish_c01_a01": [
+      "Explore o projeto inicial no Visual Studio Code.",
+      "Em `propuesta-estructura.txt`, proponha `index.html` na raiz, CSS em `css/`, JavaScript em `js/` e imagens em `img/`.",
+      "Coloque cada caminho em uma linha e salve o arquivo."
+    ],
+    "sch_publish_c01_a02": [
+      "Confira os arquivos iniciais e mantenha `index.html`.",
+      "Indique `notas.txt`, `prueba-layout-viejo.html` e `copia_final_ahora_si.png` para remoção.",
+      "Em `plan-limpieza.txt`, explique o que manter e remover com base no que o site precisa. Depois, salve."
+    ],
+    "sch_publish_c01_a03": [
+      "Abra `index.html` e procure caminhos vinculados a um computador específico.",
+      "Use caminhos relativos para CSS, imagem e JavaScript: `css/estilos.css`, `img/logo.png` e `js/app.js`.",
+      "Salve `index.html` e confirme que não restou nenhum caminho local de disco ou usuário."
+    ],
+    "sch_publish_c01_a04": [
+      "Confira nomes de arquivo com espaços, uso irregular de maiúsculas, acentos ou caracteres especiais.",
+      "Em `renombres-sugeridos.txt`, proponha `mi-foto-final.png`, `banner-home.png` e `estilos-finales.css`.",
+      "Salve a proposta de nomes."
+    ],
+    "sch_publish_c01_a05": [
+      "Revise o projeto e abra `checklist-previo.txt`.",
+      "Marque com `[x]` os itens de estrutura, arquivos desnecessários, caminhos, navegação e clareza do site.",
+      "Salve o checklist preenchido."
+    ],
+    "sch_pages_c01_a01": [
+      "Confira o site inicial no Visual Studio Code sem alterar os arquivos do site.",
+      "Em `estado-previo.txt`, indique se o projeto está pronto para publicação e o que ainda precisa ser verificado.",
+      "Mencione itens relevantes, como `index.html`, caminhos relativos, imagens ou arquivos desnecessários, e salve."
+    ],
+    "sch_pages_c01_a02": [
+      "Abra a pasta do projeto e o terminal no Visual Studio Code.",
+      "Execute `git init` e depois `git add .` para adicionar o projeto ao staging.",
+      "Crie um commit com uma mensagem descritiva, como `git commit -m \"Prepara projeto para publicação\"`."
+    ],
+    "sch_pages_c01_a03": [
+      "Na pasta do projeto, execute `pages publish mi-sitio`.",
+      "Abra a URL gerada pelo Pages no navegador interno.",
+      "Copie a URL `https://estudiante.pages.dev/...` para `url-publica.txt` e salve o arquivo."
+    ],
+    "sch_pages_c01_a04": [
+      "Publique o site com o Pages e abra a URL.",
+      "Em `checklist-post-publicacion.txt`, marque que a URL funciona, as imagens carregam e os estilos são aplicados.",
+      "Confira também um link interno ou teste o site no celular. Depois, salve o checklist."
+    ],
+    "sch_pages_c02_a01": [
+      "Abra `index.html` no Visual Studio Code.",
+      "Altere o título exatamente para `<h1>Site atualizado</h1>`.",
+      "Salve o arquivo antes de validar."
+    ],
+    "sch_pages_c02_a02": [
+      "Adicione `Alterações prontas para publicar` dentro do `body` em `index.html` e salve.",
+      "Inicialize o Git, se necessário, e execute `git add .`.",
+      "Faça o commit com uma mensagem descritiva."
+    ],
+    "sch_pages_c02_a03": [
+      "Primeiro execute `pages publish ciclo-pages` para publicar a versão inicial.",
+      "Altere o título em `index.html` para `Site republicado` e salve.",
+      "O repositório e o `origin` já estão preparados: execute `git add index.html`, faça o commit e execute `git push`.",
+      "Confira a atualização na mesma URL e salve-a em `url-republicada.txt`."
+    ],
+    "sch_pages_c02_a04": [
+      "Explore o projeto sem alterar os arquivos do site.",
+      "Em `reporte-errores.txt`, explique por que uma edição pode não aparecer online, como a ausência de commit ou push ou o cache do navegador.",
+      "Explique como conferir a página publicada e salve o relatório."
+    ]
+  }
+}

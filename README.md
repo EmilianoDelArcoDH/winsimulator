@@ -21,10 +21,18 @@ It is designed for:
 ### Educational Activities
 
 - Activities app with guided lessons and validation checks
+- Solutions for all catalog activities, shown only when the embedding host sends
+  `canViewSolution: true` in an `init` message. The solution is hidden by default
+  and permission updates never reset the learner's answers.
 - Class-based progression (`sch_git_c01` to `sch_git_c04`)
 - Terminal + form + rubric activity modes
 - Automatic command telemetry and activity completion tracking
 - Shared validation between Git Bash and Visual Studio Code terminal
+
+For cross-origin embedding in Asgard, set `NEXT_PUBLIC_ASGARD_ORIGINS` to a
+comma-separated list of the host's exact HTTP(S) origins at build time (for
+example, `https://asgard.example.com`). Same-origin embedding is accepted
+automatically. Messages from other origins or windows are ignored.
 
 ### Localization
 

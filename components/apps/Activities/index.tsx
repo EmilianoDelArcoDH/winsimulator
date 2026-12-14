@@ -21,6 +21,9 @@ import {
 import { getSearchParam } from "utils/functions";
 import { translateActivityText } from "utils/activityI18n";
 import { getLanguageFromValue } from "utils/i18n";
+import activitySolutionTranslations from "utils/activitySolutionTranslations.json";
+import activitySolutions from "utils/activitySolutions.json";
+import { subscribeToSolutionPermission } from "utils/solutionPermission";
 
 type ActivitiesProps = ComponentProcessProps & {
   forcedActivityId?: string;
@@ -448,6 +451,8 @@ const Activities: FC<ActivitiesProps> = ({ forcedActivityId, standalone }) => {
     forcedActivityId || getSearchParam("activityId") || activities[0]?.id || "";
   const [activityId, setActivityId] = useState(initialActivityId);
   const [results, setResults] = useState<ValidationResult[]>([]);
+  const [canViewSolution, setCanViewSolution] = useState(false);
+  const [solutionExpanded, setSolutionExpanded] = useState(false);
   const [workspaceResetNonce, setWorkspaceResetNonce] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>(() => {
     const selectedActivity =
@@ -475,12 +480,22 @@ const Activities: FC<ActivitiesProps> = ({ forcedActivityId, standalone }) => {
     }
   }, [language, setLanguage]);
 
+  useEffect(
+    () =>
+      subscribeToSolutionPermission((allowed) => {
+        setCanViewSolution(allowed);
+        if (!allowed) setSolutionExpanded(false);
+      }),
+    []
+  );
+
   useEffect(() => {
     if (!activity) return;
 
     setCurrentActivityId(activity.id);
     setAnswers(getInitialAnswers(activity));
     setResults([]);
+    setSolutionExpanded(false);
   }, [activity]);
 
   useEffect(() => {
@@ -731,6 +746,24 @@ const Activities: FC<ActivitiesProps> = ({ forcedActivityId, standalone }) => {
     ({ id, label }) => Boolean(id && label)
   );
   const instructions = asStringArray(activity.data.instructions);
+  const solutionSteps =
+    language === "es"
+      ? activitySolutions[activity.id as keyof typeof activitySolutions] || []
+      : activitySolutionTranslations[language][
+          activity.id as keyof (typeof activitySolutionTranslations)["en"]
+        ] || [];
+  const solutionLabel =
+    language === "pt"
+      ? "Ver solução"
+      : language === "en"
+        ? "View solution"
+        : "Ver solución";
+  const hideSolutionLabel =
+    language === "pt"
+      ? "Ocultar solução"
+      : language === "en"
+        ? "Hide solution"
+        : "Ocultar solución";
   const freeTextMinItems =
     typeof freeText.minItems === "number" && freeText.minItems > 1
       ? freeText.minItems
@@ -1022,6 +1055,40 @@ const Activities: FC<ActivitiesProps> = ({ forcedActivityId, standalone }) => {
             </div>
           )}
         </section>
+
+        {canViewSolution && solutionSteps.length > 0 && (
+          <section aria-label={solutionLabel} style={panelStyle}>
+            <button
+              aria-expanded={solutionExpanded}
+              onClick={() => setSolutionExpanded((expanded) => !expanded)}
+              style={{
+                ...buttonStyle,
+                background: "#454545",
+                borderColor: "#6a6a6a",
+              }}
+              type="button"
+            >
+              {solutionExpanded ? hideSolutionLabel : solutionLabel}
+            </button>
+            {solutionExpanded && (
+              <ol style={{ lineHeight: 1.6, marginBottom: 0, paddingLeft: 22 }}>
+                {solutionSteps.map((step, index) => (
+                  <li key={`${activity.id}-solution-${index + 1}`}>
+                    {step
+                      .split("`")
+                      .map((part, partIndex) =>
+                        partIndex % 2 === 1 ? (
+                          <code key={partIndex}>{part}</code>
+                        ) : (
+                          part
+                        )
+                      )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        )}
 
         {activity.mode !== "workspace" && (
           <div data-tour="activity-validation" style={actionsStyle}>

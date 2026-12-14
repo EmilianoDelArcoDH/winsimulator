@@ -18,9 +18,6 @@ const Index = (): React.ReactElement => {
 
   if (process.env.NODE_ENV === "development") {
     try {
-      // Instrument: log render attempt
-      // eslint-disable-next-line no-console
-      console.log("[DH console] Rendering Desktop (dev mode)");
       if (error) throw error;
       return (
         <Desktop>

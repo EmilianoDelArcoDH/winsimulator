@@ -71,6 +71,8 @@ type ActivityState = {
 type TrackedCommand = {
   command: string;
   cwd: string;
+  output?: string[];
+  succeeded?: boolean;
   timestamp: number;
 };
 
@@ -96,6 +98,8 @@ type InferredRepoState = {
 
 type ActivityTelemetry = {
   commands: TrackedCommand[];
+  timeline: { kind: "command" | "save"; command?: string; path?: string; content?: string; succeeded?: boolean }[];
+  browserEvents: { kind: "loaded" | "clicked" | "linked"; url: string; path: string; before?: string; after?: string; imagesLoaded?: boolean; stylesApplied?: boolean; commandCount: number; timestamp: number }[];
   fileContents: Record<string, string>;
   fileSavedPaths: string[];
   inferredRepo: InferredRepoState;
@@ -108,6 +112,8 @@ export type ActivityEvent =
       activityId?: string;
       command: string;
       cwd?: string;
+      output?: string[];
+      succeeded?: boolean;
       type: "commandExecuted";
     }
   | {
@@ -120,6 +126,17 @@ export type ActivityEvent =
       activityId?: string;
       type: "pagesPublished";
       url: string;
+    }
+  | {
+      activityId?: string;
+      type: "browserInteraction";
+      kind: "loaded" | "clicked" | "linked";
+      url: string;
+      path: string;
+      before?: string;
+      after?: string;
+      imagesLoaded?: boolean;
+      stylesApplied?: boolean;
     };
 
 export type ValidationResult = {
@@ -203,6 +220,8 @@ const getDefaultRepoState = (): InferredRepoState => ({
 
 const getDefaultTelemetry = (): ActivityTelemetry => ({
   commands: [],
+  timeline: [],
+  browserEvents: [],
   fileContents: {},
   fileSavedPaths: [],
   inferredRepo: getDefaultRepoState(),
@@ -565,11 +584,23 @@ const resolveExpectedRepoValue = (
   }
 
   if (repoPath === "repo.exercise.culpritHash") {
-    const showCommand = telemetry.commands
-      .map(({ command }) => command)
-      .find((command) => normalize(command).startsWith("git show "));
+    const logLines = [...telemetry.commands]
+      .reverse()
+      .find(
+        ({ command, succeeded }) =>
+          succeeded !== false && normalize(command) === "git log --oneline"
+      )
+      ?.output?.filter((line) => /^[0-9a-f]{7,40}\s+.+$/i.test(line)) || [];
+    const culprit = logLines.find((line) =>
+      /introduce espaciado problemático/i.test(line)
+    );
+    const actualHash = (culprit || logLines[0])?.split(/\s+/)[0];
 
-    return showCommand?.split(/\s+/)[2] || "";
+    return (
+      actualHash ||
+      telemetry.virtualRepo?.commits.at(-1)?.id ||
+      ""
+    );
   }
 
   return "";
@@ -607,13 +638,78 @@ const evaluateCheck = (
   language: SessionLanguage
 ): ValidationResult => {
   const rules = asRecord(check.rules);
-  const { commands } = telemetry;
+  const commands = telemetry.commands.filter(
+    ({ succeeded }) => succeeded !== false
+  );
   const fileContents = telemetry.fileContents;
   const savedPaths = telemetry.fileSavedPaths;
   const publishedUrls = telemetry.publishedUrls;
   const repo = getValidationRepo(telemetry);
 
   switch (check.type) {
+    case "WORKFLOW_SEQUENCE": {
+      const steps = ["git pull", "save", "git status", "git add", "git commit", "git push"];
+      const seededIndex = asRecord(
+        (Array.isArray(asRecord(activity.data.workspace).files)
+          ? (asRecord(activity.data.workspace).files as unknown[])
+          : []).find((file) => asString(asRecord(file).path).endsWith("/index.html"))
+      );
+      let cursor = -1;
+      const passed = steps.every((step) => {
+        const next = telemetry.timeline.findIndex((event, index) =>
+          index > cursor && (step === "save"
+            ? event.kind === "save" && normalizePath(event.path || "").endsWith("/index.html") &&
+              Boolean(event.content) && event.content !== asString(seededIndex.content)
+            : event.kind === "command" && event.succeeded !== false &&
+              normalize(event.command || "").startsWith(step))
+        );
+        if (next < 0) return false;
+        cursor = next;
+        return true;
+      });
+      return { checkId: check.checkId, message: passed ? check.messageOk : check.messageFail, passed };
+    }
+    case "PULLED_CSS_INSPECTED": {
+      const pullIndex = commands.findIndex(({ command, output }) => /^git\s+pull(?:\s|$)/i.test(command.trim()) &&
+        (output || []).join("\n").includes("Fast-forward") && (output || []).join("\n").includes("styles.css"));
+      const passed = pullIndex >= 0 &&
+        commands.slice(pullIndex + 1).some(({ command, cwd, output }) =>
+          /^cat\s+styles\.css\s*$/i.test(command.trim()) &&
+          normalizePath(cwd).endsWith("/css-pull-lab") &&
+          (output || []).join("\n").includes("backdrop-filter")
+        );
+      return { checkId: check.checkId, message: passed ? check.messageOk : check.messageFail, passed };
+    }
+    case "PAGES_SITE_INSPECTED": {
+      const passed = telemetry.browserEvents.some((event) =>
+        event.kind === "loaded" && event.url.replace(/\/$/, "") === "https://estudiante.pages.dev/pages-c01-a04" &&
+        event.imagesLoaded === true && event.stylesApplied === true
+      );
+      const linkClicked = telemetry.browserEvents.some((event) => event.kind === "linked" && event.url.replace(/\/$/, "") === "https://estudiante.pages.dev/pages-c01-a04");
+      return { checkId: check.checkId, message: passed && linkClicked ? check.messageOk : check.messageFail, passed: passed && linkClicked };
+    }
+    case "DEMO_INTERACTION_VERIFIED": {
+      const siteUrl = "https://estudiante.pages.dev/demo-final";
+      const localClick = telemetry.browserEvents.some((event) =>
+        event.kind === "clicked" && event.path.endsWith("/demo-final/index.html") &&
+        !event.url.startsWith("https://") && event.before !== event.after && Boolean(event.after)
+      );
+      const firstPush = commands.findIndex(({ command }) => /^git\s+push(?:\s|$)/i.test(command.trim()));
+      const secondPush = commands.findIndex(({ command }, index) => index > firstPush && /^git\s+push(?:\s|$)/i.test(command.trim()));
+      const publishedClicks = telemetry.browserEvents.filter((event) => event.kind === "clicked" && event.url.replace(/\/$/, "") === siteUrl && event.before !== event.after);
+      const passed = localClick && firstPush >= 0 && secondPush > firstPush &&
+        publishedClicks.some((event) => event.commandCount <= secondPush && !/Demo actualizada|Updated demo|Demo atualizada/i.test(event.after || "")) &&
+        publishedClicks.some((event) => event.commandCount > secondPush && /Demo actualizada|Updated demo|Demo atualizada/i.test(event.after || ""));
+      return { checkId: check.checkId, message: passed ? check.messageOk : check.messageFail, passed };
+    }
+    case "EXPLANATION_EVIDENCE": {
+      const answer = normalize(asString(answers[check.target]));
+      const title = language === "pt" ? /t[ií]tul|cabe[cç]alh/ :
+        language === "en" ? /titl|heading/ : /t[ií]tul|encabezad/;
+      const terms = [title, /letter[- ]spacing/i, /0[.,]01\s*em/i];
+      const passed = answer.length >= 30 && terms.every((term) => term.test(answer));
+      return { checkId: check.checkId, message: passed ? check.messageOk : check.messageFail, passed };
+    }
     case "CLASSIFY_EXACT": {
       const cardAnswers = asRecord(answers.cards);
       const answerKey = asRecord(activity.data.answerKey);
@@ -933,7 +1029,9 @@ const evaluateCheck = (
           commands.some(
             ({ command }, index) =>
               index > baseIndex &&
-              normalize(command).startsWith(normalize(entry))
+              (rules.exactMatch === true
+                ? normalize(command) === normalize(entry)
+                : normalize(command).startsWith(normalize(entry)))
           )
         );
 
@@ -958,6 +1056,94 @@ const evaluateCheck = (
     case "TEXT_REGEX": {
       const regex = new RegExp(asString(rules.pattern), "i");
       const passed = regex.test(asString(answers[check.target]));
+
+      return {
+        checkId: check.checkId,
+        message: passed ? check.messageOk : check.messageFail,
+        passed,
+      };
+    }
+
+    case "LOG_ONELINE_ANSWER": {
+      const index = asNumber(rules.index);
+      const logCommand = [...commands]
+        .reverse()
+        .find(({ command }) => normalize(command) === "git log --oneline");
+      const actualLines = logCommand?.output?.filter((line) =>
+        /^[0-9a-f]{7,40}\s+.+$/i.test(line)
+      );
+      const expected = logCommand?.output
+        ? actualLines?.[index]
+        : [...(telemetry.virtualRepo?.commits || [])]
+            .reverse()
+            .map(({ id, message }) => `${id} ${message}`)[index];
+      const answer = asString(answers[check.target]).trim();
+      const expectedParts = expected?.match(/^([0-9a-f]{7,40})\s+(.+)$/i);
+      const answerParts = answer.match(/^([0-9a-f]{7,40})\s+(.+)$/i);
+      const passed =
+        Boolean(logCommand) &&
+        Boolean(expectedParts) &&
+        Boolean(answerParts) &&
+        Boolean(
+          expectedParts?.[1].startsWith(answerParts?.[1] || "") ||
+            answerParts?.[1].startsWith(expectedParts?.[1] || "")
+        ) &&
+        normalize(answerParts?.[2] || "") === normalize(expectedParts?.[2] || "");
+
+      return {
+        checkId: check.checkId,
+        message: passed ? check.messageOk : check.messageFail,
+        passed,
+      };
+    }
+
+    case "TERMINAL_SHOW_EXPECTED_HASH": {
+      const expected = resolveExpectedRepoValue(
+        asString(rules.repoPath),
+        telemetry
+      );
+      const passed =
+        expected.length >= 7 &&
+        commands.some(({ command }) => {
+          const shownHash = /^git\s+show\s+([0-9a-f]{7,40})$/i.exec(
+            command.trim()
+          )?.[1];
+
+          return (
+            Boolean(shownHash) &&
+            (expected.startsWith(shownHash || "") ||
+              (shownHash || "").startsWith(expected))
+          );
+        });
+
+      return {
+        checkId: check.checkId,
+        message: passed ? check.messageOk : check.messageFail,
+        passed,
+      };
+    }
+
+    case "DIFF_ADDED_LINE": {
+      const lineIndex = asNumber(rules.index);
+      const diffCommand = [...commands]
+        .reverse()
+        .find(({ command }) => normalize(command) === "git diff");
+      const actualAddedLines = diffCommand?.output?.filter(
+        (line) => line.startsWith("+") && !line.startsWith("+++")
+      );
+      const expected = diffCommand?.output
+        ? actualAddedLines?.[lineIndex]
+        : lineIndex === 1
+          ? Object.values(fileContents)
+              .flatMap((content) => content.split(/\r?\n/))
+              .find((line) => line.startsWith("<html><body><h1>"))
+          : "";
+      const expectedLine =
+        expected && expected.startsWith("+") ? expected : `+${expected || ""}`;
+      const passed =
+        Boolean(diffCommand) &&
+        Boolean(expected) &&
+        asString(answers[check.target]).trim() === expectedLine;
 
       return {
         checkId: check.checkId,
@@ -1041,7 +1227,8 @@ const evaluateCheck = (
       const normalizedExpected = normalize(expected);
       const passed = normalizeHash
         ? normalizedAnswer.length >= 7 &&
-          normalizedExpected.startsWith(normalizedAnswer)
+          (normalizedExpected.startsWith(normalizedAnswer) ||
+            normalizedAnswer.startsWith(normalizedExpected))
         : normalizedAnswer === normalizedExpected;
 
       return {
@@ -1106,6 +1293,7 @@ const evaluateCheck = (
       const lastCommitIncludes = asStringArray(rules.lastCommitIncludes);
       const lastCommitExcludes = asStringArray(rules.lastCommitExcludes);
       const remotesIncludes = asStringArray(rules.remotesIncludes);
+      const remoteUrls = asRecord(rules.remoteUrls);
       const repoFiles = telemetry.virtualRepo?.files || {};
       const hasLastPushRule = Boolean(rules.lastPush);
       const lastPushRule = asRecord(rules.lastPush);
@@ -1139,6 +1327,9 @@ const evaluateCheck = (
           (entry) => !repo.lastCommitIncludes.includes(entry)
         ) &&
         remotesIncludes.every((entry) => Object.hasOwn(repo.remotes, entry)) &&
+        Object.entries(remoteUrls).every(
+          ([name, url]) => repo.remotes[name] === url
+        ) &&
         (typeof rules.remoteInSync !== "boolean" ||
           repo.remoteInSync === rules.remoteInSync) &&
         (typeof rules.commitsCount !== "number" ||
@@ -1242,6 +1433,8 @@ const readTelemetry = (activityId: string): ActivityTelemetry => {
             typeof entry.timestamp === "number"
         )
       : [],
+    timeline: Array.isArray(parsed.timeline) ? parsed.timeline : [],
+    browserEvents: Array.isArray(parsed.browserEvents) ? parsed.browserEvents : [],
     fileContents:
       parsed.fileContents && typeof parsed.fileContents === "object"
         ? Object.fromEntries(
@@ -1438,29 +1631,37 @@ export const trackActivityEvent = (
     const command = event.command.trim();
 
     if (command) {
+      telemetry.timeline.push({ kind: "command", command, succeeded: event.succeeded !== false });
       telemetry.commands.push({
         command,
         cwd: event.cwd || "/",
+        output: event.output?.filter(
+          (line): line is string => typeof line === "string"
+        ),
+        succeeded: event.succeeded !== false,
         timestamp: Date.now(),
       });
-      telemetry.inferredRepo = inferRepoFromCommand(
-        command,
-        telemetry.inferredRepo
-      );
-      telemetry.virtualRepo = applyGitCommand(
-        telemetry.virtualRepo,
-        command,
-        getWorkspaceFiles(
-          activity,
-          telemetry,
-          telemetry.virtualRepo.rootPath || event.cwd || "/"
-        ),
-        event.cwd || "/"
-      );
+      if (event.succeeded !== false) {
+        telemetry.inferredRepo = inferRepoFromCommand(
+          command,
+          telemetry.inferredRepo
+        );
+        telemetry.virtualRepo = applyGitCommand(
+          telemetry.virtualRepo,
+          command,
+          getWorkspaceFiles(
+            activity,
+            telemetry,
+            telemetry.virtualRepo.rootPath || event.cwd || "/"
+          ),
+          event.cwd || "/"
+        );
+      }
     }
   }
 
   if (event.type === "fileSaved") {
+    telemetry.timeline.push({ kind: "save", path: normalizePath(event.path), content: event.content || "" });
     telemetry.fileSavedPaths = [
       ...new Set([...telemetry.fileSavedPaths, normalizePath(event.path)]),
     ];
@@ -1484,6 +1685,10 @@ export const trackActivityEvent = (
     telemetry.publishedUrls = [
       ...new Set([...telemetry.publishedUrls, event.url]),
     ];
+  }
+
+  if (event.type === "browserInteraction") {
+    telemetry.browserEvents.push({ kind: event.kind, url: event.url, path: event.path, before: event.before, after: event.after, imagesLoaded: event.imagesLoaded, stylesApplied: event.stylesApplied, commandCount: telemetry.commands.filter(({ succeeded }) => succeeded !== false).length, timestamp: Date.now() });
   }
 
   writeJson(getTelemetryKey(activityId), telemetry);

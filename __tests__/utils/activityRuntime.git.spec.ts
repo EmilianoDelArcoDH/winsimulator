@@ -19,7 +19,7 @@ describe("activityRuntime virtual Git integration", () => {
 
     trackActivityEvent({
       activityId,
-      command: "git remote add origin https://example.com/repo.git",
+      command: "git remote add origin https://github.com/estudiante/remote-setup.git",
       cwd: "/repo",
       type: "commandExecuted",
     });
@@ -42,11 +42,33 @@ describe("activityRuntime virtual Git integration", () => {
     expect(repoCheck?.passed).toBe(true);
     expect(telemetry.commands).toHaveLength(2);
     expect(telemetry.inferredRepo.remotes.origin).toBe(
-      "https://example.com/repo.git"
+      "https://github.com/estudiante/remote-setup.git"
     );
     expect(telemetry.virtualRepo.remotes.origin).toBe(
-      "https://example.com/repo.git"
+      "https://github.com/estudiante/remote-setup.git"
     );
+  });
+
+  test("the remote setup rejects a different origin URL", () => {
+    const activityId = "sch_git_c04_a01";
+    trackActivityEvent({
+      activityId,
+      command: "git remote add origin https://example.com/other.git",
+      cwd: "/repo",
+      type: "commandExecuted",
+    });
+    trackActivityEvent({
+      activityId,
+      command: "git remote -v",
+      cwd: "/repo",
+      type: "commandExecuted",
+    });
+
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c04_a01_origin_registered"
+      )?.passed
+    ).toBe(false);
   });
 
   test("the clone lab records origin and completes the expected workflow", () => {
@@ -114,6 +136,24 @@ describe("activityRuntime virtual Git integration", () => {
       remote: "origin",
     });
     expect(result.completed).toBe(true);
+  });
+
+  test("two upstream pushes do not count as the simple second push", () => {
+    const activityId = "sch_git_c04_a02";
+    ["git push -u origin main", "git push -u origin main"].forEach((command) =>
+      trackActivityEvent({
+        activityId,
+        command,
+        cwd: "/repo",
+        type: "commandExecuted",
+      })
+    );
+
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c04_a02_second_push_simple"
+      )?.passed
+    ).toBe(false);
   });
 
   test("pull-before-push requires a real local commit after pulling remote changes", () => {
@@ -218,6 +258,7 @@ describe("activityRuntime virtual Git integration", () => {
 
     expect(getActivityById(activityId, "es")).toBeDefined();
     expect(validateActivity(activityId, "es").completed).toBe(true);
+
   });
 
   test("the three Git states activity accepts the normal post-commit empty staging area", () => {
@@ -394,12 +435,27 @@ describe("activityRuntime virtual Git integration", () => {
       cwd: "/Users/Public/Desktop/repo",
       type: "commandExecuted",
     });
+    const telemetry = JSON.parse(
+      window.localStorage.getItem(`winsim_activity_telemetry_${activityId}`) ||
+        "{}"
+    ) as { virtualRepo: { commits: { id: string; message: string }[] } };
+    const latestCommits = [...telemetry.virtualRepo.commits].reverse();
     saveActivityAnswers(activityId, {
-      commit1: "abcdef1 Mejora estilos principales",
-      commit2: "1234567 Actualiza contenido principal",
+      commit1: `${latestCommits[0].id} ${latestCommits[0].message}`,
+      commit2: `${latestCommits[1].id} ${latestCommits[1].message}`,
     });
 
     expect(validateActivity(activityId, "es").completed).toBe(true);
+
+    saveActivityAnswers(activityId, {
+      commit1: "abcdef1 Un mensaje cualquiera",
+      commit2: `${latestCommits[1].id} ${latestCommits[1].message}`,
+    });
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c03_a02_hash_format_1"
+      )?.passed
+    ).toBe(false);
   });
 
   test("the git log activity starts with a readable commit", () => {
@@ -456,6 +512,105 @@ describe("activityRuntime virtual Git integration", () => {
     });
 
     expect(validateActivity(activityId, "es").completed).toBe(true);
+
+    saveActivityAnswers(activityId, { linea: "Título actualizado" });
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c03_a03_line_matches_expected"
+      )?.passed
+    ).toBe(false);
+  });
+
+  test("an empty diff output cannot be answered from the saved file alone", () => {
+    const activityId = "sch_git_c03_a03";
+    trackActivityEvent({
+      activityId,
+      content:
+        "<!doctype html>\n<html><body><h1>Título actualizado</h1></body></html>\n",
+      path: "/Users/Public/Desktop/repo/index.html",
+      type: "fileSaved",
+    });
+    trackActivityEvent({
+      activityId,
+      command: "git diff",
+      cwd: "/Users/Public/Desktop/repo",
+      output: [],
+      type: "commandExecuted",
+    });
+    saveActivityAnswers(activityId, {
+      linea: "+<html><body><h1>Título actualizado</h1></body></html>",
+    });
+
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c03_a03_line_matches_expected"
+      )?.passed
+    ).toBe(false);
+  });
+
+  test("failed commands do not satisfy checks or change the virtual repository", () => {
+    const activityId = "sch_git_c04_a02";
+    trackActivityEvent({
+      activityId,
+      command: "git push -u origin main",
+      cwd: "/repo",
+      output: ["fatal: 'origin' does not appear to be a git repository"],
+      succeeded: false,
+      type: "commandExecuted",
+    });
+    const telemetry = JSON.parse(
+      window.localStorage.getItem(`winsim_activity_telemetry_${activityId}`) ||
+        "{}"
+    ) as Record<string, any>;
+
+    expect(telemetry.commands[0].succeeded).toBe(false);
+    expect(telemetry.virtualRepo.lastPush).toBeUndefined();
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c04_a02_push_u"
+      )?.passed
+    ).toBe(false);
+  });
+
+  test("Pages does not mark a failed push as a published update", () => {
+    const activityId = "sch_pages_c02_a03";
+    const cwd = "/Users/Public/Desktop/pages-c02-a03";
+    const run = (command: string, succeeded = true): void => {
+      trackActivityEvent({
+        activityId,
+        command,
+        cwd,
+        output: succeeded ? [] : ["fatal: push rejected"],
+        succeeded,
+        type: "commandExecuted",
+      });
+    };
+
+    run("pages publish ciclo-pages");
+    trackActivityEvent({
+      activityId,
+      type: "pagesPublished",
+      url: "https://estudiante.pages.dev/ciclo-pages",
+    });
+    trackActivityEvent({
+      activityId,
+      content: "<h1>Sitio republicado</h1>",
+      path: `${cwd}/index.html`,
+      type: "fileSaved",
+    });
+    run("git add index.html");
+    run('git commit -m "Actualizo el titulo del sitio"');
+    run("git push", false);
+    trackActivityEvent({
+      activityId,
+      content: "https://estudiante.pages.dev/ciclo-pages",
+      path: `${cwd}/url-republicada.txt`,
+      type: "fileSaved",
+    });
+
+    expect(validateActivity(activityId, "es").completed).toBe(false);
+    run("git push");
+    expect(validateActivity(activityId, "es").completed).toBe(true);
   });
 
   test("the git show activity starts with a culprit commit to inspect", () => {
@@ -483,10 +638,41 @@ describe("activityRuntime virtual Git integration", () => {
     saveActivityAnswers(activityId, {
       hash: culpritHash.slice(0, 7),
       queCambio:
-        "El commit agregó un espaciado problemático al título principal.",
+        "El título principal recibió letter-spacing: 0.01em en style.css.",
     });
 
     expect(validateActivity(activityId, "es").completed).toBe(true);
+  });
+
+  test("showing a different hash does not count as inspecting the culprit", () => {
+    const activityId = "sch_git_c03_a04";
+    trackActivityEvent({
+      activityId,
+      command: "git log --oneline",
+      cwd: "/Users/Public/Desktop/repo",
+      type: "commandExecuted",
+    });
+    const telemetry = JSON.parse(
+      window.localStorage.getItem(`winsim_activity_telemetry_${activityId}`) ||
+        "{}"
+    ) as { virtualRepo: { commits: { id: string }[] } };
+    const culpritHash = telemetry.virtualRepo.commits.at(-1)?.id || "";
+    trackActivityEvent({
+      activityId,
+      command: "git show abcdef1",
+      cwd: "/Users/Public/Desktop/repo",
+      type: "commandExecuted",
+    });
+    saveActivityAnswers(activityId, {
+      hash: culpritHash,
+      queCambio: "El título principal recibió letter-spacing: 0.01em en style.css.",
+    });
+
+    expect(
+      validateActivity(activityId, "es").results.find(
+        ({ checkId }) => checkId === "c03_a04_used_show"
+      )?.passed
+    ).toBe(false);
   });
 
   test("the first local repository activity starts from Desktop without seeded files", () => {
@@ -602,7 +788,7 @@ describe("activityRuntime virtual Git integration", () => {
       JSON.stringify({
         commands: [
           {
-            command: "git remote add origin https://example.com/repo.git",
+            command: "git remote add origin https://github.com/estudiante/remote-setup.git",
             cwd: "/repo",
             timestamp: Date.now(),
           },
@@ -621,7 +807,9 @@ describe("activityRuntime virtual Git integration", () => {
           lastCommitIncludes: [],
           lastCommitMessage: "",
           remoteInSync: false,
-          remotes: { origin: "https://example.com/repo.git" },
+          remotes: {
+            origin: "https://github.com/estudiante/remote-setup.git",
+          },
           staged: [],
         },
         publishedUrls: [],

@@ -162,8 +162,8 @@ const solutions: Record<string, (h: Harness) => void> = {
     answer({
       hash,
       queCambio: text(
-        "The heading spacing changed, affecting the page layout.",
-        "O espaçamento do título mudou, afetando o layout da página."
+        "The heading uses letter-spacing: 0.01em, which changes the title spacing.",
+        "O título usa letter-spacing: 0.01em, alterando o espaçamento das letras."
       ),
     });
   },
@@ -185,6 +185,7 @@ const solutions: Record<string, (h: Harness) => void> = {
   sch_git_c04_a07: (h) => {
     clone(h);
     h.run("git pull", "/git-labs/css-pull-lab");
+    h.run("cat styles.css", "/git-labs/css-pull-lab");
   },
   sch_pages_c01_a01: ({ save, text }) =>
     save(
@@ -201,7 +202,9 @@ const solutions: Record<string, (h: Harness) => void> = {
   },
   sch_pages_c01_a03: ({ publish, save }) => save("url-publica.txt", publish()),
   sch_pages_c01_a04: (h) => {
-    h.publish();
+    const url = h.publish("pages-c01-a04");
+    trackActivityEvent({ activityId: h.activity.id, type: "browserInteraction", kind: "loaded", url, path: "/Users/Public/Pages/pages-c01-a04/index.html", imagesLoaded: true, stylesApplied: true });
+    trackActivityEvent({ activityId: h.activity.id, type: "browserInteraction", kind: "linked", url, path: "/Users/Public/Pages/pages-c01-a04/index.html" });
     checklist(h, "checklist-post-publicacion.txt");
   },
   sch_pages_c02_a01: ({ save, text }) =>
@@ -216,13 +219,12 @@ const solutions: Record<string, (h: Harness) => void> = {
     commit();
   },
   sch_pages_c02_a03: ({ commit, publish, run, save, text }) => {
+    const url = publish("ciclo-pages");
     save(
       "index.html",
       `<h1>${text("Republished site", "Site republicado")}</h1>`
     );
-    const url = publish("ciclo-pages");
-    run("git init");
-    run("git add .");
+    run("git add index.html");
     commit();
     run("git push");
     save("url-republicada.txt", url);
@@ -237,12 +239,14 @@ const solutions: Record<string, (h: Harness) => void> = {
     ),
   sch_pages_c03_a01: ({ commit, files, publish, run, save, seed, text }) => {
     files.forEach(({ content, path }) => save(path, content));
+    trackActivityEvent({ activityId: "sch_pages_c03_a01", type: "browserInteraction", kind: "clicked", url: "/Users/Public/Desktop/demo-final/index.html", path: "/Users/Public/Desktop/demo-final/index.html", before: "Ready", after: "Interaction works" });
     run("git init");
     run("git add .");
     commit();
     run("git remote add origin https://github.com/estudiante/demo-final.git");
     run("git push origin main");
     const url = publish("demo-final");
+    trackActivityEvent({ activityId: "sch_pages_c03_a01", type: "browserInteraction", kind: "clicked", url, path: "/Users/Public/Pages/demo-final/index.html", before: "Ready", after: "Interaction works" });
     save(
       "js/app.js",
       seed("js/app.js").replace(
@@ -257,6 +261,7 @@ const solutions: Record<string, (h: Harness) => void> = {
     run("git add .");
     commit(text("Update published demo", "Atualiza demo publicada"));
     run("git push origin main");
+    trackActivityEvent({ activityId: "sch_pages_c03_a01", type: "browserInteraction", kind: "clicked", url, path: "/Users/Public/Pages/demo-final/index.html", before: "Ready", after: text("Updated demo", "Demo atualizada") });
     save("url-demo.txt", url);
   },
   sch_publish_c01_a01: ({ save }) =>
@@ -325,10 +330,13 @@ describe.each(["en", "pt"] as const)(
         const text = (english: string, portuguese: string): string =>
           language === "en" ? english : portuguese;
         const run = (command: string, cwd = root): void => {
+          const output = command === "cat styles.css" ? [".hero { backdrop-filter: blur(6px); }"] :
+            command === "git pull" && ["sch_git_c04_a06", "sch_git_c04_a07"].includes(id) ? ["Fast-forward", " styles.css | 22 +++++++++-----"] : undefined;
           trackActivityEvent({
             activityId: id,
             command,
             cwd,
+            output,
             type: "commandExecuted",
           });
         };

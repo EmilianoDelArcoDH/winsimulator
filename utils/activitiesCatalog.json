@@ -51,7 +51,7 @@
               },
               {
                 "id": "c7",
-                "text": "Trabajo en paralelo sin pisar el trabajo de otros."
+                "text": "Trabajo en paralelo sin sobrescribir los cambios de otras personas."
               },
               {
                 "id": "c8",
@@ -141,7 +141,7 @@
           "data": {
             "instructions": [
               "Lee cada afirmación y elige si describe Git o GitHub.",
-              "Explica con tus palabras la diferencia entre la herramienta local y la plataforma online.",
+              "Explica con tus palabras la diferencia entre la herramienta local y la plataforma en línea.",
               "Tus elecciones y el texto se guardan automáticamente."
             ],
             "columns": ["Git", "GitHub"],
@@ -392,7 +392,7 @@
             ],
             "required": {
               "checkboxId": "detectoConflicto",
-              "checkboxLabel": "Detecto que hay un conflicto (cambios sobre lo mismo)."
+              "checkboxLabel": "Detectó que hay un conflicto (cambios sobre lo mismo)."
             },
             "freeText": {
               "id": "explicacion",
@@ -779,7 +779,7 @@
               "files": [
                 {
                   "path": "/repo/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Repo Clase</title>\n  </head>\n  <body>\n    <h1>Practica de commits</h1>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Repositorio de clase</title>\n  </head>\n  <body>\n    <h1>Práctica de commits</h1>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/repo/style.css",
@@ -881,7 +881,7 @@
               "files": [
                 {
                   "path": "/miProyecto/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Repo Clase</title>\n  </head>\n  <body>\n    <h1>Control de staging</h1>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Repositorio de clase</title>\n  </head>\n  <body>\n    <h1>Control de staging</h1>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/miProyecto/style.css",
@@ -1105,19 +1105,19 @@
               },
               {
                 "checkId": "c03_a02_hash_format_1",
-                "messageOk": "La primera línea tiene el formato hash y mensaje.",
-                "type": "TEXT_REGEX",
+                "messageOk": "La primera línea coincide con el historial del repositorio.",
+                "type": "LOG_ONELINE_ANSWER",
                 "target": "commit1",
-                "rules": { "pattern": "^[0-9a-f]{7,}\\s+.+$" },
-                "messageFail": "Formato incorrecto. Debe ser: <hash> <mensaje>"
+                "rules": { "index": 0 },
+                "messageFail": "Copia la línea exacta de git log --oneline: <hash> <mensaje>."
               },
               {
                 "checkId": "c03_a02_hash_format_2",
-                "messageOk": "La segunda línea tiene el formato hash y mensaje.",
-                "type": "TEXT_REGEX",
+                "messageOk": "La segunda línea coincide con el historial del repositorio.",
+                "type": "LOG_ONELINE_ANSWER",
                 "target": "commit2",
-                "rules": { "pattern": "^[0-9a-f]{7,}\\s+.+$" },
-                "messageFail": "Formato incorrecto. Debe ser: <hash> <mensaje>"
+                "rules": { "index": 1 },
+                "messageFail": "Copia la línea exacta de git log --oneline: <hash> <mensaje>."
               }
             ]
           }
@@ -1130,16 +1130,16 @@
           "mode": "terminal+form",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "El proyecto ya tiene un commit base preparado automáticamente. Tu tarea es modificar index.html, ejecutar git diff y copiar la segunda línea que empieza con +, que es la línea de contenido que valida el ejercicio.",
+            "scenario": "El proyecto ya tiene un commit base preparado automáticamente. Tu tarea es modificar index.html, ejecutar git diff y copiar la segunda línea que empieza con +, que es la línea de contenido que válida el ejercicio.",
             "instructions": [
               "Paso 1 — Espera a que Visual Studio Code abra el proyecto. El commit base ya está creado: no ejecutes git init, git add ni git commit.",
-              "Paso 2 — En index.html cambia Diff practice por Título actualizado y guarda desde FILE -> Save.",
+              "Paso 2 — En index.html cambia Práctica de git diff por Título actualizado y guarda desde FILE -> Save.",
               "Paso 3 — Ejecuta git diff.",
-              "Paso 4 — En el resultado vas a ver dos líneas que empiezan con +: la primera es la cabecera +<!doctype html> y no valida; copia la segunda, exactamente: +<html><body><h1>.......",
+              "Paso 4 — En el resultado vas a ver dos líneas que empiezan con +: la primera es la cabecera +<!doctype html> y no válida; copia la segunda, exactamente: +<html><body><h1>.......",
               "Paso 5 — Pega la línea copiada en el campo y presiona Validar."
             ],
             "form": [
-              { "id": "linea", "label": "¿Qué línea cambió? (copiala)" }
+              { "id": "linea", "label": "¿Qué línea cambió? (cópiala)" }
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/repo",
@@ -1153,7 +1153,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/repo/index.html",
-                  "content": "<!doctype html>\n<html><body><h1>Diff practice</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><body><h1>Práctica de git diff</h1></body></html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/repo/style.css",
@@ -1189,9 +1189,9 @@
               },
               {
                 "checkId": "c03_a03_line_matches_expected",
-                "type": "ANSWER_INCLUDES_REPO_DIFF_SNIPPET",
+                "type": "DIFF_ADDED_LINE",
                 "target": "linea",
-                "rules": { "repoPath": "repo.currentDiff.expectedLine" },
+                "rules": { "index": 1 },
                 "messageOk": "Línea correcta.",
                 "messageFail": "La línea no coincide. Copia la segunda línea que empieza con +: +<html><body><h1>Título actualizado</h1></body></html>. No copies la cabecera +++ b/index.html."
               }
@@ -1210,7 +1210,7 @@
               "Verifica que estás en /Users/Public/Desktop/repo con pwd. Si estás en otra carpeta, ejecuta: cd /Users/Public/Desktop/repo",
               "Ejecuta git log --oneline para encontrar el commit problemático.",
               "Inspecciona el commit con git show <hash>.",
-              "Pega el hash inspeccionado y explica qué cambió."
+              "Pega el hash inspeccionado y explica qué cambió en el título. Incluye la propiedad CSS y su valor exacto."
             ],
             "form": [
               { "id": "hash", "label": "Pega el hash del commit culpable" },
@@ -1228,7 +1228,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/repo/index.html",
-                  "content": "<!doctype html>\n<html><body><h1>Debug historico</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><body><h1>Investigar el historial</h1></body></html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/repo/style.css",
@@ -1253,11 +1253,11 @@
               },
               {
                 "checkId": "c03_a04_used_show",
-                "type": "TERMINAL_COMMAND_REGEX_EXECUTED",
+                "type": "TERMINAL_SHOW_EXPECTED_HASH",
                 "target": "commands",
-                "rules": { "pattern": "git\\s+show\\s+[0-9a-f]{7,}" },
-                "messageOk": "Usaste git show con un hash.",
-                "messageFail": "Tienes que usar git show <hash> (hash corto o largo)."
+                "rules": { "repoPath": "repo.exercise.culpritHash" },
+                "messageOk": "Inspeccionaste el commit indicado por el historial.",
+                "messageFail": "Ejecuta git show con el hash del commit problemático."
               },
               {
                 "checkId": "c03_a04_hash_correct",
@@ -1272,11 +1272,11 @@
               },
               {
                 "checkId": "c03_a04_explanation_min",
-                "type": "TEXT_MIN_LENGTH",
+                "type": "EXPLANATION_EVIDENCE",
                 "target": "queCambio",
                 "rules": { "minLength": 30 },
-                "messageOk": "Explicación completa.",
-                "messageFail": "Explica un poco más qué cambió (mínimo 30 caracteres)."
+                "messageOk": "Identificaste el título y el valor CSS mostrado por git show. Tu explicación queda registrada para revisión.",
+                "messageFail": "Explica el cambio en el título e incluye letter-spacing y su valor exacto, tal como aparecen en git show."
               }
             ]
           }
@@ -1317,7 +1317,7 @@
               "files": [
                 {
                   "path": "/repo/index.html",
-                  "content": "<!doctype html>\n<html><body><h1>Remote setup</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><body><h1>Configurar un remoto</h1></body></html>\n"
                 },
                 {
                   "path": "/repo/style.css",
@@ -1355,10 +1355,13 @@
                 "type": "REPO_STATE",
                 "target": "repo",
                 "rules": {
-                  "remotesIncludes": ["origin"]
+                  "remotesIncludes": ["origin"],
+                  "remoteUrls": {
+                    "origin": "https://github.com/estudiante/remote-setup.git"
+                  }
                 },
-                "messageOk": "origin registrado.",
-                "messageFail": "No se detecta el remoto origin en el repo."
+                "messageOk": "origin apunta a la URL solicitada.",
+                "messageFail": "Configura origin con la URL indicada en las instrucciones."
               }
             ]
           }
@@ -1373,9 +1376,9 @@
           "data": {
             "instructions": [
               "El repositorio ya tiene un commit inicial en la rama main y el remoto origin configurado.",
-              "Verifica que estas dentro de /repo. Si hace falta, ejecuta: cd /repo",
-              "Ejecuta el primer envio con upstream: git push -u origin main",
-              "Despues ejecuta un segundo envio simple: git push"
+              "Verifica que estás dentro de /repo. Si hace falta, ejecuta: cd /repo",
+              "Ejecuta el primer envío con upstream: git push -u origin main",
+              "Después ejecuta un segundo envío simple: git push"
             ],
             "expected": { "branch": "main", "remote": "origin" },
             "workspace": {
@@ -1393,7 +1396,7 @@
               "files": [
                 {
                   "path": "/repo/index.html",
-                  "content": "<!doctype html>\n<html><body><h1>Push upstream</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><body><h1>Envío con rama upstream</h1></body></html>\n"
                 },
                 {
                   "path": "/repo/style.css",
@@ -1439,12 +1442,13 @@
                 "target": "commands",
                 "rules": {
                   "mustInclude": ["git push"],
+                  "exactMatch": true,
                   "afterMustIncludeAny": [
                     "git push -u origin main",
                     "git push --set-upstream origin main"
                   ]
                 },
-                "messageOk": "Luego pudiste pushear con git push sin argumentos.",
+                "messageOk": "Luego enviaste los cambios con git push sin argumentos.",
                 "messageFail": "Después del -u, haz otro push usando solo: git push"
               }
             ]
@@ -1464,12 +1468,12 @@
             },
             "instructions": [
               "El repositorio ya tiene main, un commit inicial y el remoto origin configurado.",
-              "Verifica que estas dentro de /repo. Si hace falta, ejecuta: cd /repo",
+              "Verifica que estás dentro de /repo. Si hace falta, ejecuta: cd /repo",
               "Trae primero los cambios remotos con: git pull. Vas a ver una actualizacion en style.css hecha por otra persona.",
-              "Despues de quedar al dia, modifica y guarda index.html para hacer tu propio cambio local sin pisar el cambio remoto.",
+              "Después de actualizar el repositorio, modifica y guarda index.html sin sobrescribir el cambio remoto.",
               "Revisa el estado con git status.",
-              "Prepara y guarda tu cambio con git add index.html y git commit -m \"Actualizo portada despues del pull\".",
-              "Despues envia la rama actual con: git push"
+              "Prepara y guarda tu cambio con git add index.html y git commit -m \"Actualizo portada después del pull\".",
+              "Después envía la rama actual con: git push"
             ],
             "workspace": {
               "rootPath": "/repo",
@@ -1486,7 +1490,7 @@
               "files": [
                 {
                   "path": "/repo/index.html",
-                  "content": "<!doctype html>\n<html><body><h1>Pull before push</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><body><h1>Actualizar antes de enviar</h1></body></html>\n"
                 },
                 {
                   "path": "/repo/style.css",
@@ -1523,14 +1527,14 @@
                 "target": "files",
                 "rules": { "paths": ["/repo/index.html"] },
                 "messageOk": "Guardaste tu cambio local en index.html.",
-                "messageFail": "Modifica y guarda index.html antes de commitear."
+                "messageFail": "Modifica y guarda index.html antes de crear el commit."
               },
               {
                 "checkId": "c04_a03_status_used",
                 "type": "TERMINAL_COMMAND_COUNT_MIN",
                 "target": "commands",
                 "rules": { "command": "git status", "minCount": 1 },
-                "messageOk": "Revisaste el estado del repo.",
+                "messageOk": "Revisaste el estado del repositorio.",
                 "messageFail": "Ejecuta git status antes de preparar el commit."
               },
               {
@@ -1592,9 +1596,9 @@
             "commitMessageRules": { "minLength": 12 },
             "instructions": [
               "El repositorio ya tiene main, un commit inicial y el remoto origin configurado.",
-              "Verifica que estas dentro de /repo. Si hace falta, ejecuta: cd /repo",
-              "Ejecuta primero git pull para trabajar sobre la version mas reciente del remoto.",
-              "Despues modifica y guarda index.html para crear tu cambio local.",
+              "Verifica que estás dentro de /repo. Si hace falta, ejecuta: cd /repo",
+              "Ejecuta primero git pull para trabajar sobre la versión más reciente del remoto.",
+              "Después modifica y guarda index.html para crear tu cambio local.",
               "Completa el flujo en este orden: git status, git add, git commit y git push",
               "El commit debe tener un mensaje claro de al menos 12 caracteres."
             ],
@@ -1630,14 +1634,14 @@
             "checks": [
               {
                 "checkId": "c04_a04_pull_before_push",
-                "type": "TERMINAL_ORDER",
+                "type": "WORKFLOW_SEQUENCE",
                 "target": "commands",
                 "rules": {
                   "before": "git push",
                   "mustAppearAny": ["git pull origin main", "git pull"]
                 },
-                "messageOk": "Pull antes de push.",
-                "messageFail": "Primero haz pull y solo después push."
+                "messageOk": "Completaste pull, cambio guardado, status, add, commit y push en orden.",
+                "messageFail": "Sigue el orden: pull, cambia y guarda index.html, status, add, commit y push."
               },
               {
                 "checkId": "c04_a04_status_used",
@@ -1651,9 +1655,9 @@
                 "checkId": "c04_a04_commit_exists",
                 "type": "REPO_STATE",
                 "target": "repo",
-                "rules": { "hasAtLeastCommits": 2 },
+                "rules": { "hasAtLeastCommits": 2, "lastCommitIncludes": ["index.html"] },
                 "messageOk": "Hay un commit realizado.",
-                "messageFail": "No se detecta ningún commit. Ejecuta git commit."
+                "messageFail": "Crea un commit que incluya el cambio guardado en index.html."
               },
               {
                 "checkId": "c04_a04_commit_message_min",
@@ -1671,7 +1675,7 @@
                   "lastPush": { "branch": "main", "remote": "origin" },
                   "remoteInSync": true
                 },
-                "messageOk": "Repo remoto actualizado.",
+                "messageOk": "Repositorio remoto actualizado.",
                 "messageFail": "El remoto no quedó actualizado. Revisa el push."
               }
             ]
@@ -1701,7 +1705,7 @@
               "files": [
                 {
                   "path": "/git-labs/README.md",
-                  "content": "# Git Labs\n\nClona el laboratorio css-pull-lab desde esta carpeta.\n"
+                  "content": "# Prácticas de Git\n\nClona el laboratorio css-pull-lab desde esta carpeta.\n"
                 }
               ]
             }
@@ -1725,8 +1729,8 @@
                 "type": "TERMINAL_COMMAND_EXECUTED",
                 "target": "commands",
                 "rules": { "mustInclude": ["cd css-pull-lab"] },
-                "messageOk": "Entraste al repo clonado.",
-                "messageFail": "Entra al repo con: cd css-pull-lab"
+                "messageOk": "Entraste al repositorio clonado.",
+                "messageFail": "Entra al repositorio con: cd css-pull-lab"
               },
               {
                 "checkId": "c04_a05_clone_before_cd",
@@ -1737,7 +1741,7 @@
                   "mustAppear": "git clone https://github.com/winsim-labs/css-pull-lab.git"
                 },
                 "messageOk": "Orden correcto: primero clone y luego cd.",
-                "messageFail": "Primero haz clone y después entra al repo."
+                "messageFail": "Primero ejecuta git clone y después entra al repositorio."
               },
               {
                 "checkId": "c04_a05_list_files",
@@ -1759,7 +1763,7 @@
                   "remotesIncludes": ["origin"]
                 },
                 "messageOk": "El clone dejó origin configurado.",
-                "messageFail": "No se detecta origin en el repo clonado."
+                "messageFail": "No se detecta origin en el repositorio clonado."
               }
             ]
           }
@@ -1772,11 +1776,11 @@
           "mode": "terminal",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Dentro del repo css-pull-lab, ejecuta pull para actualizar styles.css.",
+            "scenario": "Dentro del repositorio css-pull-lab, ejecuta git pull para actualizar styles.css.",
             "instructions": [
               "Entra al proyecto: cd css-pull-lab",
               "Ejecuta: git pull",
-              "Valida que hubo cambios: cat styles.css"
+              "Comprueba el cambio con: cat styles.css"
             ],
             "workspace": {
               "rootPath": "/css-pull-lab",
@@ -1793,7 +1797,7 @@
               "files": [
                 {
                   "path": "/css-pull-lab/index.html",
-                  "content": "<!doctype html>\n<html><head><link rel=\"stylesheet\" href=\"styles.css\" /></head><body><h1>Pull Lab</h1></body></html>\n"
+                  "content": "<!doctype html>\n<html><head><link rel=\"stylesheet\" href=\"styles.css\" /></head><body><h1>Práctica de git pull</h1></body></html>\n"
                 },
                 {
                   "path": "/css-pull-lab/styles.css",
@@ -1826,6 +1830,13 @@
                 },
                 "messageOk": "Repositorio sincronizado tras el pull.",
                 "messageFail": "No se detecta sincronización remota todavía."
+              },
+              {
+                "checkId": "c04_a06_css_inspected",
+                "type": "PULLED_CSS_INSPECTED",
+                "target": "commands",
+                "messageOk": "Comprobaste en styles.css el estilo recibido con pull.",
+                "messageFail": "Después de pull, ejecuta cat styles.css y comprueba que aparece el estilo nuevo."
               }
             ]
           }
@@ -1838,7 +1849,7 @@
           "mode": "terminal",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Clona el repo de laboratorio y luego trae actualizaciones remotas con pull simple.",
+            "scenario": "Clona el repositorio de práctica y luego obtén las actualizaciones con git pull.",
             "instructions": [
               "git clone https://github.com/winsim-labs/css-pull-lab.git",
               "cd css-pull-lab",
@@ -1853,7 +1864,7 @@
               "files": [
                 {
                   "path": "/git-labs/README.md",
-                  "content": "# Git Labs\n\nFlujo completo: clone + pull del laboratorio css-pull-lab.\n"
+                  "content": "# Prácticas de Git\n\nFlujo completo: clonar y actualizar el laboratorio css-pull-lab con Git.\n"
                 }
               ]
             }
@@ -1877,8 +1888,8 @@
                 "type": "TERMINAL_COMMAND_EXECUTED",
                 "target": "commands",
                 "rules": { "mustInclude": ["cd css-pull-lab"] },
-                "messageOk": "Entraste al repo clonado.",
-                "messageFail": "Entra al repo con: cd css-pull-lab"
+                "messageOk": "Entraste al repositorio clonado.",
+                "messageFail": "Entra al repositorio con: cd css-pull-lab"
               },
               {
                 "checkId": "c04_a07_pull_done",
@@ -1896,7 +1907,7 @@
                   "before": "git pull",
                   "mustAppear": "cd css-pull-lab"
                 },
-                "messageOk": "Entraste al repo antes de hacer pull.",
+                "messageOk": "Entraste al repositorio antes de ejecutar git pull.",
                 "messageFail": "Entra a css-pull-lab antes de ejecutar git pull."
               },
               {
@@ -1919,7 +1930,14 @@
                   "remoteInSync": true
                 },
                 "messageOk": "Quedó sincronizado con remoto.",
-                "messageFail": "Todavía no se detecta sync remoto."
+                "messageFail": "Todavía no se detecta la sincronización con el remoto."
+              },
+              {
+                "checkId": "c04_a07_css_inspected",
+                "type": "PULLED_CSS_INSPECTED",
+                "target": "commands",
+                "messageOk": "Comprobaste en styles.css el estilo recibido con pull.",
+                "messageFail": "Después de pull, ejecuta cat styles.css y comprueba que aparece el estilo nuevo."
               }
             ]
           }
@@ -1928,7 +1946,7 @@
     },
     {
       "classId": "sch_publish_c01",
-      "title": "Preparar un proyecto para publicacion",
+      "title": "Preparar un proyecto para publicación",
       "activities": [
         {
           "id": "sch_publish_c01_a01",
@@ -1938,12 +1956,12 @@
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "En Visual Studio Code vas a encontrar un proyecto con archivos mezclados en la raiz. Recorre la estructura, ordénala mentalmente y guarda una propuesta corregida editando el archivo de referencia.",
+            "scenario": "En Visual Studio Code encontrarás un proyecto con archivos mezclados en la raíz. Revisa la estructura y guarda una propuesta más clara en el archivo indicado.",
             "instructions": [
-              "Abre el proyecto semilla que se carga automaticamente en Visual Studio Code.",
-              "Revisa la estructura desordenada en la carpeta raiz.",
-              "Edita y guarda /Users/Public/Desktop/publish-c01-a01/propuesta-estructura.txt con una estructura mas clara.",
-              "La propuesta final debe dejar index.html en raiz y separar css, js e img en carpetas propias."
+              "Abre el proyecto semilla que se carga automáticamente en Visual Studio Code.",
+              "Revisa la estructura desordenada en la carpeta raíz.",
+              "Edita y guarda /Users/Public/Desktop/publish-c01-a01/propuesta-estructura.txt con una estructura más clara.",
+              "La propuesta final debe dejar index.html en raíz y separar css, js e img en carpetas propias."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/publish-c01-a01",
@@ -1977,7 +1995,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a01/copia_final_v2_definitivo.html",
-                  "content": "<h1>Version vieja</h1>\n"
+                  "content": "<h1>Versión anterior</h1>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a01/propuesta-estructura.txt",
@@ -2008,8 +2026,8 @@
                   "path": "/Users/Public/Desktop/publish-c01-a01/propuesta-estructura.txt",
                   "pattern": "index\\.html"
                 },
-                "messageOk": "La propuesta mantiene index.html en la raiz.",
-                "messageFail": "La propuesta debe dejar index.html en la raiz del proyecto."
+                "messageOk": "La propuesta mantiene index.html en la raíz.",
+                "messageFail": "La propuesta debe dejar index.html en la raíz del proyecto."
               },
               {
                 "checkId": "publish_c01_a01_css_folder",
@@ -2041,8 +2059,8 @@
                   "path": "/Users/Public/Desktop/publish-c01-a01/propuesta-estructura.txt",
                   "pattern": "img[\\\\/].+\\.(png|jpg|jpeg|svg)"
                 },
-                "messageOk": "La propuesta separa las imagenes en img/.",
-                "messageFail": "La propuesta debe mover las imagenes a una carpeta img/."
+                "messageOk": "La propuesta separa las imágenes en img/.",
+                "messageFail": "La propuesta debe mover las imágenes a una carpeta img/."
               }
             ]
           }
@@ -2055,12 +2073,12 @@
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "El proyecto semilla incluye archivos utiles y archivos basura. Revisa la carpeta cargada en Visual Studio Code y completa un plan de limpieza antes de responder.",
+            "scenario": "El proyecto semilla incluye archivos útiles y archivos basura. Revisa la carpeta cargada en Visual Studio Code y completa un plan de limpieza antes de responder.",
             "instructions": [
               "Abre el proyecto semilla en Visual Studio Code.",
-              "Revisa que archivos parecen formar parte del sitio y cuales sobran.",
+              "Revisa qué archivos forman parte del sitio y cuáles sobran.",
               "Edita y guarda /Users/Public/Desktop/publish-c01-a02/plan-limpieza.txt indicando que se queda y que se elimina.",
-              "Asegúrate de justificar por que ciertos archivos no deberian publicarse."
+              "Asegúrate de justificar por qué ciertos archivos no deberían publicarse."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/publish-c01-a02",
@@ -2077,7 +2095,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Landing</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <img src=\"img/banner-home.jpg\" alt=\"Banner\" />\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Página de inicio</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <img src=\"img/banner-home.jpg\" alt=\"Banner\" />\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/css/estilos.css",
@@ -2093,11 +2111,11 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/notas.txt",
-                  "content": "cambiar fuentes despues\nsubir otra opcion de color\n"
+                  "content": "cambiar fuentes después\nprobar otra opción de color\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/prueba-layout-viejo.html",
-                  "content": "<h1>layout viejo</h1>\n"
+                  "content": "<h1>diseño anterior</h1>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/copia_final_ahora_si.png",
@@ -2105,7 +2123,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a02/plan-limpieza.txt",
-                  "content": "Completa este plan.\n\nSe queda:\n- \n\nSe elimina:\n- \n\nJustificacion:\n- Solo deben quedar los archivos que el sitio necesita para funcionar o mostrarse.\n"
+                  "content": "Completa este plan.\n\nSe queda:\n- \n\nSe elimina:\n- \n\nJustificación:\n- Solo deben quedar los archivos que el sitio necesita para funcionar o mostrarse.\n"
                 }
               ]
             }
@@ -2154,7 +2172,7 @@
                   "path": "/Users/Public/Desktop/publish-c01-a02/plan-limpieza.txt",
                   "pattern": "(?:Se elimina|Remove|Remover):[\\s\\S]*prueba-layout-viejo\\.html"
                 },
-                "messageOk": "Identificaste el layout viejo como archivo sobrante.",
+                "messageOk": "Identificaste el diseño anterior como archivo sobrante.",
                 "messageFail": "El plan debe indicar que prueba-layout-viejo.html se elimina."
               },
               {
@@ -2166,7 +2184,7 @@
                   "pattern": "(?:Se elimina|Remove|Remover):[\\s\\S]*copia_final_ahora_si\\.png"
                 },
                 "messageOk": "Identificaste la copia duplicada como archivo para eliminar.",
-                "messageFail": "El plan deberia indicar que copia_final_ahora_si.png tambien se elimina."
+                "messageFail": "El plan debería indicar que copia_final_ahora_si.png también se elimina."
               },
               {
                 "checkId": "publish_c01_a02_rule_explained",
@@ -2176,7 +2194,7 @@
                   "path": "/Users/Public/Desktop/publish-c01-a02/plan-limpieza.txt",
                   "pattern": "(funcion|necesit|mostrar|public|sitio|proyecto|work|need|display|site|project|necess|exibir|projeto)"
                 },
-                "messageOk": "La regla de limpieza esta explicada dentro del plan.",
+                "messageOk": "La regla de limpieza está explicada en el plan.",
                 "messageFail": "Explica en el plan que solo debe quedar lo que el proyecto necesita para funcionar o mostrarse."
               }
             ]
@@ -2280,7 +2298,7 @@
                   "pattern": "(C:|D:|E:|/Users/)"
                 },
                 "messageOk": "Ya no quedan rutas absolutas en index.html.",
-                "messageFail": "Todavia quedan rutas absolutas en index.html."
+                "messageFail": "Todavía quedan rutas absolutas en index.html."
               }
             ]
           }
@@ -2296,9 +2314,9 @@
             "scenario": "El proyecto semilla incluye archivos con nombres poco seguros. Revísalos en Visual Studio Code y deja una propuesta de renombre antes de elegir la mejor opción.",
             "instructions": [
               "Abre la carpeta del ejercicio en Visual Studio Code.",
-              "Revisa los nombres de archivo con espacios, simbolos o mayusculas raras.",
-              "Edita y guarda /Users/Public/Desktop/publish-c01-a04/renombres-sugeridos.txt con nombres mas seguros.",
-              "Propone nombres en minusculas, sin espacios y usando guiones."
+              "Revisa los nombres de archivo con espacios, símbolos o mayúsculas raras.",
+              "Edita y guarda /Users/Public/Desktop/publish-c01-a04/renombres-sugeridos.txt con nombres más seguros.",
+              "Propone nombres en minúsculas, sin espacios y usando guiones."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/publish-c01-a04",
@@ -2331,7 +2349,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a04/renombres-sugeridos.txt",
-                  "content": "Propone nombres mas seguros:\n\nMi Foto Final.png -> \nbanner!!home.png -> \nEstilos Finales.css -> \n\nCriterio:\n- usar minusculas\n- usar guiones\n- evitar espacios, tildes o simbolos raros\n"
+                  "content": "Propón nombres más seguros:\n\nMi Foto Final.png -> \nbanner!!home.png -> \nEstilos Finales.css -> \n\nCriterio:\n- usar minúsculas\n- usar guiones\n- evitar espacios, tildes o símbolos especiales\n"
                 }
               ]
             }
@@ -2359,7 +2377,7 @@
                   "pattern": "mi-foto-final\\.png"
                 },
                 "messageOk": "Propusiste un nombre seguro para la foto principal.",
-                "messageFail": "Propone mi-foto-final.png como nombre seguro para la foto."
+                "messageFail": "Propón mi-foto-final.png como nombre seguro para la foto."
               },
               {
                 "checkId": "publish_c01_a04_safe_banner_name",
@@ -2370,7 +2388,7 @@
                   "pattern": "banner-home\\.png"
                 },
                 "messageOk": "Propusiste un nombre seguro para el banner.",
-                "messageFail": "Propone banner-home.png como nombre seguro para el banner."
+                "messageFail": "Propón banner-home.png como nombre seguro para el banner."
               },
               {
                 "checkId": "publish_c01_a04_safe_css_name",
@@ -2381,7 +2399,7 @@
                   "pattern": "estilos-finales\\.css"
                 },
                 "messageOk": "Propusiste un nombre seguro para la hoja de estilos.",
-                "messageFail": "Propone estilos-finales.css como nombre seguro para la hoja de estilos."
+                "messageFail": "Propón estilos-finales.css como nombre seguro para la hoja de estilos."
               },
               {
                 "checkId": "publish_c01_a04_mentions_reason",
@@ -2392,7 +2410,7 @@
                   "pattern": "(min[uú]sculas|guiones|espacios|tildes|s[ií]mbolos|caracteres especiales|lowercase|hyphens|spaces|accents|special characters|h[ií]fens|espaços|acentos|caracteres especiais)"
                 },
                 "messageOk": "La propuesta deja asentado el criterio de renombre.",
-                "messageFail": "En la propuesta menciona el criterio: minusculas, guiones y sin espacios o simbolos."
+                "messageFail": "En la propuesta menciona el criterio: minúsculas, guiones y sin espacios o simbolos."
               }
             ]
           }
@@ -2400,16 +2418,16 @@
         {
           "id": "sch_publish_c01_a05",
           "classId": "sch_publish_c01",
-          "title": "Checklist antes de mostrar",
-          "objective": "Completar un checklist real sobre un proyecto semilla y ordenar el proceso minimo antes de publicar.",
+          "title": "Lista de verificación antes de publicar",
+          "objective": "Completar una lista de verificación del proyecto antes de publicarlo.",
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Abre el proyecto semilla en Visual Studio Code, recorre sus archivos y completa un checklist previo a publicacion.",
+            "scenario": "Abre el proyecto inicial en Visual Studio Code, revisa sus archivos y completa la lista de verificación previa a la publicación.",
             "instructions": [
               "Explora el proyecto en Visual Studio Code.",
               "Edita y guarda /Users/Public/Desktop/publish-c01-a05/checklist-previo.txt marcando con [x] los puntos que revisarías antes de mostrar el sitio.",
-              "Cuando termines, el checklist completo debe quedar marcado."
+              "Al terminar, todos los puntos de la lista deben estar marcados."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/publish-c01-a05",
@@ -2427,7 +2445,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a05/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Checklist</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi web final</h1>\n    <img src=\"img/logo.png\" alt=\"Logo\" />\n    <a href=\"contacto.html\">Contacto</a>\n    <script src=\"js/app.js\"></script>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Lista de verificación</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi web final</h1>\n    <img src=\"img/logo.png\" alt=\"Logo\" />\n    <a href=\"contacto.html\">Contacto</a>\n    <script src=\"js/app.js\"></script>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a05/css/estilos.css",
@@ -2443,7 +2461,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt",
-                  "content": "Checklist previo a mostrar:\nRecorre el proyecto y marca cada punto cuando lo hayas revisado.\n\n[ ] Revisar estructura\n[ ] Limpiar archivos innecesarios\n[ ] Corregir rutas\n[ ] Probar toda la navegacion\n[ ] Confirmar que el sitio se entiende solo\n"
+                  "content": "Lista de verificación antes de publicar:\nRecorre el proyecto y marca cada punto cuando lo hayas revisado.\n\n[ ] Revisar estructura\n[ ] Limpiar archivos innecesarios\n[ ] Corregir rutas\n[ ] Probar toda la navegación\n[ ] Confirmar que el sitio se entiende solo\n"
                 }
               ]
             }
@@ -2459,7 +2477,7 @@
                     "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt"
                   ]
                 },
-                "messageOk": "Guardaste el checklist en Visual Studio Code.",
+                "messageOk": "Guardaste la lista de verificación en Visual Studio Code.",
                 "messageFail": "Antes de validar, guarda /Users/Public/Desktop/publish-c01-a05/checklist-previo.txt."
               },
               {
@@ -2470,8 +2488,8 @@
                   "path": "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt",
                   "pattern": "\\[[xX]\\]\\s*(?:Revisar estructura|Review the structure|Revisar a estrutura)"
                 },
-                "messageOk": "Marcaste la revision de estructura.",
-                "messageFail": "Marca con [x] la revision de estructura."
+                "messageOk": "Marcaste la revisión de la estructura.",
+                "messageFail": "Marca con [x] la revisión de la estructura."
               },
               {
                 "checkId": "publish_c01_a05_checked_cleanup",
@@ -2492,8 +2510,8 @@
                   "path": "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt",
                   "pattern": "\\[[xX]\\]\\s*(?:Corregir rutas|Fix file paths|Corrigir caminhos de arquivos)"
                 },
-                "messageOk": "Marcaste la revision de rutas.",
-                "messageFail": "Marca con [x] la revision de rutas."
+                "messageOk": "Marcaste la revisión de las rutas.",
+                "messageFail": "Marca con [x] la revisión de las rutas."
               },
               {
                 "checkId": "publish_c01_a05_checked_navigation",
@@ -2501,10 +2519,10 @@
                 "target": "workspace",
                 "rules": {
                   "path": "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt",
-                  "pattern": "\\[[xX]\\]\\s*(?:Probar toda la navegacion|Test all navigation|Testar toda a navegação)"
+                  "pattern": "\\[[xX]\\]\\s*(?:Probar toda la navegaci[oó]n|Test all navigation|Testar toda a navegação)"
                 },
-                "messageOk": "Marcaste la prueba de navegacion.",
-                "messageFail": "Marca con [x] la prueba de navegacion."
+                "messageOk": "Marcaste la prueba de navegación.",
+                "messageFail": "Marca con [x] la prueba de navegación."
               },
               {
                 "checkId": "publish_c01_a05_checked_clarity",
@@ -2514,8 +2532,8 @@
                   "path": "/Users/Public/Desktop/publish-c01-a05/checklist-previo.txt",
                   "pattern": "\\[[xX]\\]\\s*(?:Confirmar que el sitio se entiende solo|Make sure the site is easy to understand|Confirmar que o site é fácil de entender)"
                 },
-                "messageOk": "Marcaste la revision de claridad del sitio.",
-                "messageFail": "Marca con [x] la revision de claridad del sitio."
+                "messageOk": "Marcaste la revisión de la claridad del sitio.",
+                "messageFail": "Marca con [x] la revisión de la claridad del sitio."
               }
             ]
           }
@@ -2529,16 +2547,16 @@
         {
           "id": "sch_pages_c01_a01",
           "classId": "sch_pages_c01",
-          "title": "Antes de publicar: comprobar que esta listo",
-          "objective": "Revisar un proyecto y dejar por escrito si cumple el checklist minimo antes de publicarlo.",
+          "title": "Antes de publicar: comprobar que está listo",
+          "objective": "Revisar un proyecto y documentar si cumple los requisitos mínimos para publicarlo.",
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Antes de activar Pages conviene revisar si el proyecto ya esta listo. Explora el proyecto semilla y completa un breve diagnostico.",
+            "scenario": "Antes de activar Pages, revisa si el proyecto está listo. Explora el proyecto inicial y completa un breve diagnóstico.",
             "instructions": [
               "Explora el proyecto en Visual Studio Code.",
               "No modifiques los archivos del sitio.",
-              "Edita y guarda /Users/Public/Desktop/pages-c01-a01/estado-previo.txt indicando si el proyecto esta listo para publicarse y que deberias revisar."
+              "Edita y guarda /Users/Public/Desktop/pages-c01-a01/estado-previo.txt indicando si el proyecto está listo para publicarse y que deberías revisar."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/pages-c01-a01",
@@ -2555,7 +2573,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a01/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Mi landing</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi proyecto</h1>\n    <img src=\"img/logo.png\" alt=\"Logo\" />\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Mi página de inicio</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi proyecto</h1>\n    <img src=\"img/logo.png\" alt=\"Logo\" />\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a01/css/estilos.css",
@@ -2567,7 +2585,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a01/estado-previo.txt",
-                  "content": "Completa este diagnostico:\n\nEstado: \n\nChecklist a revisar:\n- index.html en raiz\n- rutas relativas\n- imagenes cargando\n- sin archivos innecesarios\n"
+                  "content": "Completa este diagnóstico:\n\nEstado: \n\nPuntos por revisar:\n- index.html en la raíz\n- rutas relativas\n- imágenes que cargan correctamente\n- sin archivos innecesarios\n"
                 }
               ]
             }
@@ -2583,7 +2601,7 @@
                     "/Users/Public/Desktop/pages-c01-a01/estado-previo.txt"
                   ]
                 },
-                "messageOk": "Guardaste el diagnostico previo.",
+                "messageOk": "Guardaste el diagnóstico previo.",
                 "messageFail": "Antes de validar, guarda /Users/Public/Desktop/pages-c01-a01/estado-previo.txt."
               },
               {
@@ -2594,8 +2612,8 @@
                   "path": "/Users/Public/Desktop/pages-c01-a01/estado-previo.txt",
                   "pattern": "(listo|publicar|publicacion|ready|publish|pronto|publicação)"
                 },
-                "messageOk": "El diagnostico deja claro el estado previo a publicar.",
-                "messageFail": "Indica en el diagnostico si el proyecto esta listo para publicar."
+                "messageOk": "El diagnóstico deja claro el estado previo a publicar.",
+                "messageFail": "Indica en el diagnóstico si el proyecto está listo para publicar."
               },
               {
                 "checkId": "pages_c01_a01_mentions_core_checks",
@@ -2605,8 +2623,8 @@
                   "path": "/Users/Public/Desktop/pages-c01-a01/estado-previo.txt",
                   "pattern": "(index\\.html|rutas relativas|imagenes|archivos innecesarios|relative paths|images|unnecessary files|caminhos relativos|imagens|arquivos desnecessários)"
                 },
-                "messageOk": "Mencionaste al menos parte del checklist previo.",
-                "messageFail": "Tu diagnostico debe mencionar elementos del checklist previo: index.html, rutas relativas, imagenes o archivos innecesarios."
+                "messageOk": "Mencionaste al menos un punto de la lista de verificación previa.",
+                "messageFail": "Tu diagnóstico debe mencionar index.html, rutas relativas, imágenes o archivos innecesarios."
               }
             ]
           }
@@ -2695,7 +2713,7 @@
           "id": "sch_pages_c01_a03",
           "classId": "sch_pages_c01",
           "title": "Activar Pages y obtener la URL",
-          "objective": "Publicar el proyecto con Pages simulado y registrar la URL publica generada.",
+          "objective": "Publicar el proyecto con Pages simulado y registrar la URL pública generada.",
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
@@ -2704,7 +2722,7 @@
               "Abre la carpeta del proyecto en Visual Studio Code.",
               "Puedes personalizar la imagen editando y guardando index.html: usa una URL en el atributo src o sube un archivo de imagen a la carpeta img y referencia su nombre.",
               "En la terminal, ejecuta pages publish mi-sitio.",
-              "Cuando se abra el navegador interno, copia la URL publica en /Users/Public/Desktop/pages-c01-a03/url-publica.txt y guardala."
+              "Cuando se abra el navegador interno, copia la URL pública en /Users/Public/Desktop/pages-c01-a03/url-publica.txt y guarda el archivo."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/pages-c01-a03",
@@ -2719,7 +2737,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a03/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Mi sitio publicado</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Portfolio</h1>\n    <img src=\"img/perro.jpg\" alt=\"Perro pug\" />\n    <script src=\"js/app.js\"></script>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Mi sitio publicado</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Portafolio</h1>\n    <img src=\"img/perro.jpg\" alt=\"Perro pug\" />\n    <script src=\"js/app.js\"></script>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a03/css/estilos.css",
@@ -2735,7 +2753,7 @@
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a03/url-publica.txt",
-                  "content": "Pega aqui la URL publica generada por Pages:\n\n"
+                  "content": "Pega aquí la URL pública generada por Pages:\n\n"
                 }
               ]
             }
@@ -2757,8 +2775,8 @@
                 "rules": {
                   "pattern": "^https://estudiante\\.pages\\.dev/[a-z0-9-]+$"
                 },
-                "messageOk": "Se detecto una publicacion valida en Pages.",
-                "messageFail": "Todavia no se detecta una URL publicada por Pages."
+                "messageOk": "Se detectó una publicación válida en Pages.",
+                "messageFail": "Todavía no se detecta una URL publicada por Pages."
               },
               {
                 "checkId": "pages_c01_a03_saved_url_file",
@@ -2769,7 +2787,7 @@
                     "/Users/Public/Desktop/pages-c01-a03/url-publica.txt"
                   ]
                 },
-                "messageOk": "Guardaste la URL publica en el archivo pedido.",
+                "messageOk": "Guardaste la URL pública en el archivo indicado.",
                 "messageFail": "Guarda la URL en /Users/Public/Desktop/pages-c01-a03/url-publica.txt."
               },
               {
@@ -2780,8 +2798,8 @@
                   "path": "/Users/Public/Desktop/pages-c01-a03/url-publica.txt",
                   "pattern": "https://estudiante\\.pages\\.dev/[a-z0-9-]+"
                 },
-                "messageOk": "El archivo contiene una URL publica valida.",
-                "messageFail": "El archivo debe contener la URL publica generada por Pages."
+                "messageOk": "El archivo contiene una URL pública válida.",
+                "messageFail": "El archivo debe contener la URL pública generada por Pages."
               }
             ]
           }
@@ -2790,14 +2808,15 @@
           "id": "sch_pages_c01_a04",
           "classId": "sch_pages_c01",
           "title": "Verificar que la URL publicada funciona",
-          "objective": "Completar un checklist post-publicacion despues de abrir la URL publicada y revisar el sitio.",
+          "objective": "Abrir la URL publicada, revisar el sitio y completar una lista de verificación.",
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Despues de publicar, ya no alcanza con tener una URL: hay que revisar que todo funcione.",
+            "scenario": "Después de publicar, ya no alcanza con tener una URL: hay que revisar que todo funcione.",
             "instructions": [
               "Publica el proyecto con pages publish desde la terminal.",
               "Abre la URL generada en el navegador interno.",
+              "Comprueba que se vean la imagen y los estilos. Haz clic en Inicio para probar el enlace.",
               "Edita y guarda /Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt marcando con [x] los puntos revisados."
             ],
             "workspace": {
@@ -2815,19 +2834,19 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a04/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Checklist post</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Sitio online</h1>\n    <img src=\"img/logo.png\" alt=\"Logo\" />\n    <a href=\"index.html\">Inicio</a>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Revisión posterior a la publicación</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Sitio publicado</h1>\n    <img src=\"img/logo.svg\" alt=\"Logo\" width=\"96\" height=\"96\" />\n    <a href=\"index.html\">Inicio</a>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a04/css/estilos.css",
                   "content": "body { background: #fafafa; }\n"
                 },
                 {
-                  "path": "/Users/Public/Desktop/pages-c01-a04/img/logo.png",
-                  "content": "placeholder-logo\n"
+                  "path": "/Users/Public/Desktop/pages-c01-a04/img/logo.svg",
+                  "source": "/activity-assets/pages-review-logo.svg"
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt",
-                  "content": "Checklist post-publicacion:\n[ ] La URL abre sin errores\n[ ] Las imagenes cargan\n[ ] Los estilos se aplican\n[ ] Los links internos funcionan\n[ ] Lo probe desde el celular\n"
+                  "content": "Lista de verificación después de publicar:\n[ ] La URL abre sin errores\n[ ] Las imágenes cargan\n[ ] Los estilos se aplican\n[ ] Los enlaces internos funcionan\n[ ] Lo probé desde un teléfono\n"
                 }
               ]
             }
@@ -2841,8 +2860,15 @@
                 "rules": {
                   "pattern": "^https://estudiante\\.pages\\.dev/[a-z0-9-]+$"
                 },
-                "messageOk": "La publicacion ya existe para revisar el sitio.",
+                "messageOk": "La publicación ya existe para revisar el sitio.",
                 "messageFail": "Primero publica el sitio con Pages."
+              },
+              {
+                "checkId": "pages_c01_a04_site_inspected",
+                "type": "PAGES_SITE_INSPECTED",
+                "target": "browser",
+                "messageOk": "Abriste la página publicada, comprobaste la imagen y el estilo, y probaste el enlace.",
+                "messageFail": "Abre la URL de Pages, comprueba que se vea la imagen y el estilo, y pulsa Inicio."
               },
               {
                 "checkId": "pages_c01_a04_saved_checklist",
@@ -2853,7 +2879,7 @@
                     "/Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt"
                   ]
                 },
-                "messageOk": "Guardaste el checklist post-publicacion.",
+                "messageOk": "Guardaste la lista de verificación posterior a la publicación.",
                 "messageFail": "Guarda /Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt antes de validar."
               },
               {
@@ -2864,7 +2890,7 @@
                   "path": "/Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt",
                   "pattern": "\\[[xX]\\]\\s*(?:La URL abre sin errores|The URL opens without errors|A URL abre sem erros)"
                 },
-                "messageOk": "Marcaste la revision de la URL.",
+                "messageOk": "Marcaste la revisión de la URL.",
                 "messageFail": "Marca con [x] que la URL abre sin errores."
               },
               {
@@ -2873,10 +2899,10 @@
                 "target": "workspace",
                 "rules": {
                   "path": "/Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt",
-                  "pattern": "\\[[xX]\\]\\s*(?:Las imagenes cargan|Images load|As imagens carregam)[\\s\\S]*\\[[xX]\\]\\s*(?:Los estilos se aplican|Styles are applied|Os estilos são aplicados)"
+                  "pattern": "\\[[xX]\\]\\s*(?:Las im[aá]genes cargan|Images load|As imagens carregam)[\\s\\S]*\\[[xX]\\]\\s*(?:Los estilos se aplican|Styles are applied|Os estilos são aplicados)"
                 },
-                "messageOk": "Revisaste imagenes y estilos.",
-                "messageFail": "Marca con [x] que las imagenes cargan y que los estilos se aplican."
+                "messageOk": "Revisaste imágenes y estilos.",
+                "messageFail": "Marca con [x] que las imágenes cargan y que los estilos se aplican."
               },
               {
                 "checkId": "pages_c01_a04_checked_links_or_mobile",
@@ -2884,10 +2910,10 @@
                 "target": "workspace",
                 "rules": {
                   "path": "/Users/Public/Desktop/pages-c01-a04/checklist-post-publicacion.txt",
-                  "pattern": "(\\[[xX]\\]\\s*(?:Los links internos funcionan|Internal links work|Os links internos funcionam)|\\[[xX]\\]\\s*(?:Lo probe desde el celular|I tested the site on a phone|Testei o site no celular))"
+                  "pattern": "(\\[[xX]\\]\\s*(?:Los (?:links|enlaces) internos funcionan|Internal links work|Os links internos funcionam)|\\[[xX]\\]\\s*(?:Lo prob[eé] desde (?:el celular|un tel[eé]fono)|I tested the site on a phone|Testei o site no celular))"
                 },
-                "messageOk": "Completaste parte de la verificacion final.",
-                "messageFail": "Marca al menos la revision de links internos o la prueba desde el celular."
+                "messageOk": "Completaste parte de la verificación final.",
+                "messageFail": "Marca la revisión de enlaces internos o la prueba desde un teléfono."
               }
             ]
           }
@@ -2906,10 +2932,10 @@
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "El sitio ya esta publicado, pero ahora hay que corregir un detalle local antes de volver a subirlo.",
+            "scenario": "El sitio ya está publicado, pero ahora hay que corregir un detalle local antes de volver a subirlo.",
             "instructions": [
               "Abre /Users/Public/Desktop/pages-c02-a01/index.html en Visual Studio Code.",
-              "Cambia el titulo principal a: Sitio actualizado.",
+              "Cambia el título principal a: Sitio actualizado.",
               "Guarda el archivo para dejar listo el cambio local."
             ],
             "workspace": {
@@ -2921,7 +2947,7 @@
               "files": [
                 {
                   "path": "/Users/Public/Desktop/pages-c02-a01/index.html",
-                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Ciclo de cambios</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi sitio</h1>\n    <p>Version inicial publicada.</p>\n  </body>\n</html>\n"
+                  "content": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Ciclo de cambios</title>\n    <link rel=\"stylesheet\" href=\"css/estilos.css\" />\n  </head>\n  <body>\n    <h1>Mi sitio</h1>\n    <p>Versión inicial publicada.</p>\n  </body>\n</html>\n"
                 },
                 {
                   "path": "/Users/Public/Desktop/pages-c02-a01/css/estilos.css",
@@ -2940,7 +2966,7 @@
                   "paths": ["/Users/Public/Desktop/pages-c02-a01/index.html"]
                 },
                 "messageOk": "Guardaste el cambio local.",
-                "messageFail": "Guarda index.html despues de editarlo."
+                "messageFail": "Guarda index.html después de editarlo."
               },
               {
                 "checkId": "pages_c02_a01_updated_heading",
@@ -2950,7 +2976,7 @@
                   "path": "/Users/Public/Desktop/pages-c02-a01/index.html",
                   "pattern": "<h1>\\s*(?:Sitio actualizado|Updated site|Site atualizado)\\s*</h1>"
                 },
-                "messageOk": "El titulo principal ya refleja el cambio pedido.",
+                "messageOk": "El título principal ya refleja el cambio pedido.",
                 "messageFail": "Cambia el h1 para que diga Sitio actualizado."
               }
             ]
@@ -2964,7 +2990,7 @@
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "Despues de editar el proyecto, hay que registrar el cambio en el repositorio con un mensaje claro.",
+            "scenario": "Después de editar el proyecto, hay que registrar el cambio en el repositorio con un mensaje claro.",
             "instructions": [
               "Abre el proyecto en Visual Studio Code.",
               "Haz un cambio pequeño en index.html: agrega el texto Cambios listos para publicar dentro del body.",
@@ -3012,7 +3038,7 @@
                   "pattern": "^git commit -m \\\"(?!(?:cambios|arregl[eé] cosas|changes|fixed stuff|fix|update|alterações|alteracoes|corrigi coisas)\\\"$).+\\\"$"
                 },
                 "messageOk": "Registraste un commit con mensaje descriptivo.",
-                "messageFail": "Haz git commit -m con un mensaje mas descriptivo que cambios o arregle cosas."
+                "messageFail": "Haz git commit -m con un mensaje más descriptivo que cambios o arregle cosas."
               }
             ]
           }
@@ -3023,13 +3049,16 @@
           "title": "Push y sitio actualizado",
           "objective": "Completar el ciclo editar -> commit -> push y verificar que el sitio publicado se actualiza.",
           "mode": "workspace",
-          "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
+          "ui": {
+            "submitLabel": "Validar",
+            "retryLabel": "Reintentar"
+          },
           "data": {
-            "scenario": "El sitio ya esta online. Ahora hay que cambiarlo, hacer commit, hacer push y comprobar que Pages refleja el nuevo estado.",
+            "scenario": "Publica la versión inicial del sitio. Después, edítalo, crea un commit, envía los cambios y comprueba que Pages muestra la actualización.",
             "instructions": [
-              "Abre /Users/Public/Desktop/pages-c02-a03/index.html en Visual Studio Code y cambia el h1 a Sitio republicado.",
               "En la terminal ejecuta pages publish ciclo-pages para generar la URL inicial.",
-              "Luego ejecuta git init, git add ., git commit -m \"Actualizo el titulo del sitio\" y git push.",
+              "Abre /Users/Public/Desktop/pages-c02-a03/index.html en Visual Studio Code y cambia el h1 a Sitio republicado. Guarda el archivo.",
+              "El repositorio y el remoto origin ya están configurados. Ejecuta git add index.html, git commit -m \"Actualizo el título del sitio\" y git push.",
               "Cuando se actualice el sitio publicado, abre la URL y verifica el cambio.",
               "Finalmente guarda esa URL en /Users/Public/Desktop/pages-c02-a03/url-republicada.txt."
             ],
@@ -3042,7 +3071,16 @@
               "openInVscode": true,
               "overwriteFiles": true,
               "resetOnEnter": true,
-              "folders": ["/Users/Public/Desktop/pages-c02-a03/css"],
+              "git": {
+                "initialCommit": true,
+                "message": "Publica la versión inicial del sitio",
+                "remotes": {
+                  "origin": "https://github.com/estudiante/ciclo-pages.git"
+                }
+              },
+              "folders": [
+                "/Users/Public/Desktop/pages-c02-a03/css"
+              ],
               "files": [
                 {
                   "path": "/Users/Public/Desktop/pages-c02-a03/index.html",
@@ -3065,17 +3103,48 @@
                 "checkId": "pages_c02_a03_publish_command",
                 "type": "TERMINAL_REGEX",
                 "target": "commands",
-                "rules": { "pattern": "^pages publish\\s+ciclo-pages$" },
-                "messageOk": "Generaste la publicacion inicial con Pages.",
+                "rules": {
+                  "pattern": "^pages publish\\s+ciclo-pages$"
+                },
+                "messageOk": "Generaste la publicación inicial con Pages.",
                 "messageFail": "Primero ejecuta pages publish ciclo-pages."
               },
               {
                 "checkId": "pages_c02_a03_push_done",
                 "type": "TERMINAL_COMMAND_EXECUTED",
                 "target": "commands",
-                "rules": { "mustInclude": ["git push"] },
+                "rules": {
+                  "mustInclude": [
+                    "git push"
+                  ]
+                },
                 "messageOk": "Enviaste el cambio al repositorio con push.",
                 "messageFail": "Ejecuta git push para actualizar el sitio publicado."
+              },
+              {
+                "checkId": "pages_c02_a03_committed_change",
+                "type": "REPO_STATE",
+                "target": "repo",
+                "rules": {
+                  "hasAtLeastCommits": 2,
+                  "lastPush": {
+                    "branch": "main",
+                    "remote": "origin"
+                  }
+                },
+                "messageOk": "Confirmaste y enviaste el cambio al sitio.",
+                "messageFail": "Guarda index.html, crea un commit nuevo y envíalo con git push."
+              },
+              {
+                "checkId": "pages_c02_a03_heading_saved",
+                "type": "FILE_CONTENT_REGEX",
+                "target": "workspace",
+                "rules": {
+                  "path": "/Users/Public/Desktop/pages-c02-a03/index.html",
+                  "pattern": "<h1>\\s*(Sitio republicado|Republished site|Site republicado)\\s*</h1>"
+                },
+                "messageOk": "Guardaste el título actualizado.",
+                "messageFail": "Cambia el h1 a Sitio republicado y guarda index.html."
               },
               {
                 "checkId": "pages_c02_a03_saved_url",
@@ -3097,7 +3166,7 @@
                   "path": "/Users/Public/Desktop/pages-c02-a03/url-republicada.txt",
                   "pattern": "https://estudiante\\.pages\\.dev/ciclo-pages"
                 },
-                "messageOk": "La URL guardada coincide con la publicacion esperada.",
+                "messageOk": "La URL guardada coincide con la publicación esperada.",
                 "messageFail": "El archivo debe contener la URL https://estudiante.pages.dev/ciclo-pages."
               },
               {
@@ -3107,8 +3176,8 @@
                 "rules": {
                   "pattern": "^https://estudiante\\.pages\\.dev/ciclo-pages$"
                 },
-                "messageOk": "Pages detecto la publicacion del proyecto.",
-                "messageFail": "Todavia no se detecta publicada la URL de ciclo-pages."
+                "messageOk": "Pages detectó la publicación del proyecto.",
+                "messageFail": "Todavía no se detecta publicada la URL de ciclo-pages."
               }
             ]
           }
@@ -3116,16 +3185,16 @@
         {
           "id": "sch_pages_c02_a04",
           "classId": "sch_pages_c02",
-          "title": "Errores frecuentes despues del push",
-          "objective": "Registrar por escrito por que un cambio puede no verse online y como comprobarlo.",
+          "title": "Errores frecuentes después del push",
+          "objective": "Explicar por qué un cambio puede no verse en línea y cómo comprobarlo.",
           "mode": "workspace",
           "ui": { "submitLabel": "Validar", "retryLabel": "Reintentar" },
           "data": {
-            "scenario": "A veces el cambio existe localmente pero no se ve online. Revisa el caso y completa un mini reporte.",
+            "scenario": "A veces un cambio existe en el proyecto local, pero no aparece en el sitio publicado. Revisa el caso y completa un informe breve.",
             "instructions": [
               "Explora el proyecto en Visual Studio Code.",
               "No modifiques los archivos del sitio.",
-              "Edita y guarda /Users/Public/Desktop/pages-c02-a04/reporte-errores.txt explicando por que un cambio podria no verse online despues de editar."
+              "Edita y guarda /Users/Public/Desktop/pages-c02-a04/reporte-errores.txt para explicar por qué un cambio podría no aparecer en el sitio publicado."
             ],
             "workspace": {
               "rootPath": "/Users/Public/Desktop/pages-c02-a04",
@@ -3170,7 +3239,7 @@
                   "pattern": "(push|cache|cach[eé]|git add|commit)"
                 },
                 "messageOk": "Mencionaste una causa realista del problema.",
-                "messageFail": "Menciona en el reporte causas como no hacer push, olvidar git add o problemas de cache."
+                "messageFail": "Menciona en el informe causas como omitir git push, olvidar git add o tener una versión anterior en la caché del navegador."
               },
               {
                 "checkId": "pages_c02_a04_mentions_reload",
@@ -3180,8 +3249,8 @@
                   "path": "/Users/Public/Desktop/pages-c02-a04/reporte-errores.txt",
                   "pattern": "(ctrl\\s*\\+\\s*shift\\s*\\+\\s*r|cmd\\s*\\+\\s*shift\\s*\\+\\s*r|recargar|reload|recarregar)"
                 },
-                "messageOk": "El reporte incluye una verificacion concreta para comprobar el cambio.",
-                "messageFail": "Explica como verificarias el cambio, por ejemplo recargando fuerte con Ctrl+Shift+R o Cmd+Shift+R."
+                "messageOk": "El informe incluye una forma concreta de comprobar el cambio.",
+                "messageFail": "Explica cómo verificarías el cambio, por ejemplo con Ctrl+Shift+R o Cmd+Shift+R para volver a cargar la página."
               }
             ]
           }
@@ -3357,6 +3426,13 @@
                 },
                 "messageOk": "Pages mantiene publicada la URL de la demo final.",
                 "messageFail": "Publica el proyecto con pages publish demo-final."
+              },
+              {
+                "checkId": "final_interaction_verified",
+                "type": "DEMO_INTERACTION_VERIFIED",
+                "target": "browser",
+                "messageOk": "Probaste el botón localmente y en las dos versiones de la misma URL publicada.",
+                "messageFail": "Prueba el botón en el archivo local, luego en Pages antes y después del segundo push."
               },
               {
                 "checkId": "final_url_saved",

@@ -59,6 +59,7 @@ import {
   getShortcutInfo,
 } from "components/system/Files/FileEntry/functions";
 import { useSession } from "contexts/session";
+import { trackActivityEvent } from "utils/activityRuntime";
 
 declare module "react" {
   interface IframeHTMLAttributes<T> extends React.HTMLAttributes<T> {
@@ -703,6 +704,36 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
             const previewPublicUrl = localPreviewPublicUrlRef.current;
 
             if (previewHtmlPath) {
+              const previewDocument = iframeRef.current?.contentWindow?.document;
+              const previewUrl = previewPublicUrl || previewHtmlPath;
+              if (previewDocument) {
+                const images = [...previewDocument.querySelectorAll("img")];
+                trackActivityEvent({
+                  type: "browserInteraction",
+                  kind: "loaded",
+                  url: previewUrl,
+                  path: previewHtmlPath,
+                  imagesLoaded: images.length > 0 && images.every((img) => img.complete && img.naturalWidth > 0),
+                  stylesApplied: getComputedStyle(previewDocument.body).backgroundColor !== "rgba(0, 0, 0, 0)",
+                });
+                const actionButton = previewDocument.querySelector("#action-button");
+                let before = "";
+                actionButton?.addEventListener("click", () => {
+                  before = previewDocument.querySelector("#status-message")?.textContent || "";
+                }, true);
+                actionButton?.addEventListener("click", () => {
+                  window.setTimeout(() => {
+                    trackActivityEvent({
+                      type: "browserInteraction",
+                      kind: "clicked",
+                      url: previewUrl,
+                      path: previewHtmlPath,
+                      before,
+                      after: previewDocument.querySelector("#status-message")?.textContent || "",
+                    });
+                  }, 0);
+                });
+              }
               iframeRef.current?.contentWindow?.document
                 ?.querySelectorAll("a[href]")
                 .forEach((anchor) => {
@@ -723,6 +754,8 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
                     }
 
                     event.preventDefault();
+
+                    trackActivityEvent({ type: "browserInteraction", kind: "linked", url: previewUrl, path: previewHtmlPath });
 
                     if (previewPublicUrl) {
                       void goToLink(new URL(href, previewPublicUrl).href);

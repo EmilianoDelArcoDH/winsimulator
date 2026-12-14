@@ -1,0 +1,249 @@
+{
+  "sch_pages_c03_a01": [
+    "Editar y guardar `index.html`, `css/styles.css` y `js/app.js`.",
+    "Probar el botón localmente y comprobar el cambio de mensaje.",
+    "Ejecutar `git init`, `git add .` y el primer `git commit`.",
+    "Agregar `origin` y ejecutar el primer `git push origin main`.",
+    "Ejecutar `pages publish demo-final` y probar la versión publicada.",
+    "Cambiar el mensaje JavaScript y un color del CSS.",
+    "Crear el segundo commit y ejecutar el segundo push.",
+    "Comprobar la actualización en la misma URL y guardarla en `url-demo.txt`."
+  ],
+  "sch_git_c01_a01": [
+    "Leer todas las situaciones antes de responder.",
+    "Elegir `Control de versiones` en los casos sobre historial, comparación de cambios, autor, commits y trabajo sin sobrescribir.",
+    "Elegir `Copias/caos` en los casos sobre archivos final_final, carpetas por día, dudas sobre la última versión y copias separadas.",
+    "Escribir al menos 2 justificaciones con 20 caracteres o más cada una.",
+    "Relacionar cada ejemplo con el tema usando palabras propias; no se exigen términos literales."
+  ],
+  "sch_git_c01_a02": [
+    "Leer cada afirmación y distinguir si describe una herramienta local o una plataforma web.",
+    "Clasificar en `Git` el historial local, los commits, las ramas, las fusiones de cambios y la recuperación de versiones en la computadora.",
+    "Clasificar en `GitHub` el alojamiento de repositorios, la colaboración a distancia y las solicitudes de cambio (pull requests).",
+    "Escribir una explicación de al menos 30 caracteres.",
+    "Mencionar que Git trabaja localmente y que GitHub es una plataforma web o en la nube."
+  ],
+  "sch_git_c01_a03": [
+    "Ordenar los cambios desde la creación inicial del proyecto hasta la publicación estable.",
+    "Colocar el proyecto inicial primero y la publicación estable al final; los tres cambios intermedios pueden ir en cualquier orden.",
+    "Elegir uno de los cambios candidatos que podría haber roto algo.",
+    "Escribir una justificación de al menos 30 caracteres explicando qué parte concreta podría fallar.",
+    "Relacionar la justificación con el cambio elegido: contacto, formulario o estilos del botón."
+  ],
+  "sch_git_c01_a04": [
+    "Leer el escenario e identificar que dos personas cambiaron la misma línea.",
+    "Marcar la casilla que indica que hay un conflicto.",
+    "Elegir una forma de resolverlo: conservar una versión o combinar ambas ideas.",
+    "Escribir una explicación de al menos 40 caracteres usando palabras propias.",
+    "Relacionar la explicación con la estrategia elegida: conservar una versión, combinar ideas o consultar al equipo para acordar el resultado."
+  ],
+  "sch_git_c02_a00": [
+    "Abrir Git Bash.",
+    "Ejecutar `git config --global user.name \"Tu Nombre\"` reemplazando el nombre por una identidad válida.",
+    "Ejecutar `git config --global user.email \"tu@email.com\"` usando un correo con formato válido.",
+    "Validar la actividad después de configurar ambos datos.",
+    "No ejecutar `git init` en esta actividad; la inicialización se practica en la siguiente."
+  ],
+  "sch_git_c02_a01": [
+    "Abrir Git Bash.",
+    "Crear la carpeta del proyecto con `mkdir miProyecto`.",
+    "Entrar a la carpeta con `cd miProyecto`.",
+    "Crear los archivos base con `touch index.html style.css app.js`.",
+    "Ejecutar `git init` estando dentro de `/miProyecto`.",
+    "Opcionalmente ejecutar `git status` para comprobar que el repositorio quedó inicializado en la ubicación correcta."
+  ],
+  "sch_git_c02_a02": [
+    "Entrar a la carpeta del proyecto con `cd miProyecto` si no estás dentro de `/miProyecto`.",
+    "Hacer un cambio en `index.html` y otro cambio en `style.css`; por ejemplo, editar cada archivo desde Visual Studio Code o usar comandos de terminal como `echo \"<p>Cambio</p>\" >> index.html` y `echo \"body { color: #222; }\" >> style.css`.",
+    "Ejecutar `git status` antes de preparar archivos.",
+    "Preparar solo `index.html` con `git add index.html`.",
+    "Ejecutar nuevamente `git status` para comprobar que solo `index.html` está en staging.",
+    "Hacer el commit sin incluir `style.css`, usando un comando como `git commit -m \"Actualiza contenido principal\"`."
+  ],
+  "sch_git_c02_a03": [
+    "Usar `/repo`, que ya se encuentra abierto e inicializado.",
+    "Preparar los cambios del proyecto web con `git add <archivo>` o `git add index.html style.css app.js`, sin agregar archivos basura.",
+    "Ejecutar `git commit -m \"...\"` con un mensaje descriptivo.",
+    "Comenzar con un verbo y mencionar el elemento modificado; se aceptan formas como `Corrige` y `Corregido`.",
+    "Evitar mensajes genéricos como cambios, fix, arreglo, asdf o update."
+  ],
+  "sch_git_c02_a04": [
+    "Trabajar dentro de `/miProyecto`, donde están `index.html`, `style.css`, `app.js` y `notes.tmp`.",
+    "Modificar archivos reales del proyecto web; por ejemplo `index.html`, `style.css` o `app.js`.",
+    "Revisar el estado con `git status` antes de crear un commit.",
+    "Preparar archivos de forma explícita, por ejemplo `git add index.html style.css app.js`, en lugar de usar `git add .` sin revisar.",
+    "No agregar `notes.tmp` al staging.",
+    "Hacer el commit final con un mensaje claro, dejando `notes.tmp` fuera del repositorio confirmado."
+  ],
+  "sch_git_c03_a01": [
+    "Ejecutar `git log` en la terminal.",
+    "Leer el commit más reciente que aparece primero en el historial.",
+    "Copiar el autor del último commit en el campo correspondiente.",
+    "Copiar el mensaje del último commit en el campo correspondiente.",
+    "Validar después de completar ambos datos exactamente como aparecen."
+  ],
+  "sch_git_c03_a02": [
+    "Crear los dos commits solicitados y ejecutar `git log --oneline`.",
+    "Copiar las primeras dos líneas del historial, con el hash y el mensaje de cada commit.",
+    "Comprobar que las respuestas coinciden con el historial real del repositorio."
+  ],
+  "sch_git_c03_a03": [
+    "Cambiar el título de `index.html` a `Título actualizado` y guardar el archivo.",
+    "Ejecutar `git diff` antes de agregar archivos al área de preparación o crear un commit.",
+    "Copiar exactamente la segunda línea agregada: `+<html><body><h1>Título actualizado</h1></body></html>`."
+  ],
+  "sch_git_c03_a04": [
+    "Ejecutar `git log --oneline` para ver los commits disponibles.",
+    "Ubicar el commit sospechoso por su hash corto y mensaje.",
+    "Ejecutar `git show <hash>` usando un hash de 7 caracteres o más.",
+    "Pegar en el formulario el hash del commit culpable.",
+    "Explicar con al menos 30 caracteres qué cambio introdujo ese commit."
+  ],
+  "sch_git_c04_a01": [
+    "En `/repo`, ejecutar `git remote add origin https://github.com/estudiante/remote-setup.git`.",
+    "Ejecutar `git remote -v` y comprobar que `origin` apunta exactamente a esa URL."
+  ],
+  "sch_git_c04_a02": [
+    "Trabajar en la rama `main` del repositorio.",
+    "Ejecutar `git push -u origin main` o `git push --set-upstream origin main`.",
+    "Verificar que la rama local quedó vinculada con `origin/main`.",
+    "Ejecutar luego un segundo envío usando solo `git push`."
+  ],
+  "sch_git_c04_a03": [
+    "Reconocer que el remoto tiene cambios nuevos.",
+    "Ejecutar `git pull` antes de intentar enviar cambios.",
+    "Confirmar que `style.css` se actualizó con el pull.",
+    "Modificar y guardar `index.html`.",
+    "Ejecutar `git status`, `git add index.html` y `git commit -m \"Actualizo portada después del pull\"`.",
+    "Ejecutar `git push` después del commit.",
+    "Validar cuando el repositorio local y remoto queden sincronizados."
+  ],
+  "sch_git_c04_a04": [
+    "Ejecutar primero `git pull` o `git pull origin main`.",
+    "Revisar el estado con `git status`.",
+    "Preparar los cambios con `git add <archivo>` o `git add .` si ya revisaste que no hay archivos de más.",
+    "Crear un commit con un mensaje de al menos 12 caracteres, por ejemplo `git commit -m \"Actualiza flujo remoto\"`.",
+    "Enviar los cambios con `git push`.",
+    "Confirmar que el remoto quedó sincronizado."
+  ],
+  "sch_git_c04_a05": [
+    "Ejecutar `git clone https://github.com/winsim-labs/css-pull-lab.git`.",
+    "Entrar al repositorio clonado con `cd css-pull-lab`.",
+    "Listar los archivos con `ls`.",
+    "Verificar que exista `styles.css`."
+  ],
+  "sch_git_c04_a06": [
+    "Entrar al proyecto con `cd css-pull-lab`.",
+    "Ejecutar `git pull` para traer cambios remotos.",
+    "Revisar el archivo actualizado con `cat styles.css`.",
+    "Validar cuando el contenido remoto haya sido traído correctamente."
+  ],
+  "sch_git_c04_a07": [
+    "Clonar el repositorio con `git clone https://github.com/winsim-labs/css-pull-lab.git`.",
+    "Entrar a la carpeta con `cd css-pull-lab`.",
+    "Ejecutar `git pull` para traer actualizaciones.",
+    "Verificar el contenido del CSS con `cat styles.css`."
+  ],
+  "sch_publish_c01_a01": [
+    "Abrir el espacio de trabajo preparado en Visual Studio Code.",
+    "Revisar la estructura desordenada del proyecto.",
+    "Editar `propuesta-estructura.txt` desde Visual Studio Code y escribir la estructura propuesta en líneas separadas.",
+    "Proponer `index.html` en la raíz.",
+    "Proponer `css/estilos.css`, `js/script.js` y una carpeta `img/` para imágenes.",
+    "Guardar el archivo de propuesta con los cambios realizados."
+  ],
+  "sch_publish_c01_a02": [
+    "Abrir el proyecto semilla en Visual Studio Code.",
+    "Identificar que `index.html` debe conservarse.",
+    "Identificar los archivos que deben eliminarse: `notas.txt`, `prueba-layout-viejo.html` y `copia_final_ahora_si.png`.",
+    "Editar `plan-limpieza.txt` indicando qué se conserva y qué se elimina, por ejemplo con secciones `Conservar:` y `Eliminar:`.",
+    "Justificar que solo debe publicarse lo que el sitio necesita para funcionar o mostrarse.",
+    "Guardar el plan de limpieza."
+  ],
+  "sch_publish_c01_a03": [
+    "Abrir `/Users/Public/Desktop/publish-c01-a03/index.html`.",
+    "Buscar rutas absolutas que dependan de una computadora, como `C:/`, `D:/`, `E:/` o `/Users/`.",
+    "Reemplazar la ruta del CSS por `css/estilos.css` o `./css/estilos.css`.",
+    "Reemplazar la ruta de la imagen por `img/logo.png` o `./img/logo.png`.",
+    "Reemplazar la ruta del JS por `js/app.js` o `./js/app.js`.",
+    "Guardar `index.html`."
+  ],
+  "sch_publish_c01_a04": [
+    "Abrir la carpeta del ejercicio en Visual Studio Code.",
+    "Revisar los nombres inseguros con espacios, uso irregular de mayúsculas, tildes o caracteres especiales.",
+    "Editar `renombres-sugeridos.txt` desde Visual Studio Code.",
+    "Proponer `mi-foto-final.png`.",
+    "Proponer `banner-home.png`.",
+    "Proponer `estilos-finales.css`.",
+    "Guardar el archivo de renombres sugeridos."
+  ],
+  "sch_publish_c01_a05": [
+    "Explorar el proyecto en Visual Studio Code.",
+    "Abrir `checklist-previo.txt` y reemplazar las casillas pendientes `[ ]` por `[x]` o `[X]`.",
+    "Marcar con `[x]` o `[X]` el punto de estructura.",
+    "Marcar limpieza, rutas, navegación y claridad del sitio.",
+    "Guardar la lista de verificación completa."
+  ],
+  "sch_pages_c01_a01": [
+    "Explorar el proyecto semilla en Visual Studio Code sin modificar los archivos del sitio.",
+    "Abrir `estado-previo.txt` desde Visual Studio Code.",
+    "Escribir un diagnóstico indicando si el proyecto está listo para publicar.",
+    "Mencionar puntos de la lista de verificación como `index.html`, rutas relativas, imágenes o archivos innecesarios.",
+    "Guardar `estado-previo.txt`."
+  ],
+  "sch_pages_c01_a02": [
+    "Abrir la carpeta del proyecto en Visual Studio Code.",
+    "Usar la terminal dentro del proyecto.",
+    "Ejecutar `git init`.",
+    "Ejecutar `git add .` para preparar todos los archivos del proyecto.",
+    "Ejecutar `git commit -m \"Preparar proyecto para publicar\"` o un mensaje descriptivo equivalente.",
+    "Validar cuando el repositorio tenga el commit creado."
+  ],
+  "sch_pages_c01_a03": [
+    "Abrir la carpeta del proyecto en Visual Studio Code.",
+    "Ejecutar `pages publish mi-sitio` desde la terminal.",
+    "Esperar que el navegador interno abra la URL pública generada.",
+    "Copiar la URL con formato `https://estudiante.pages.dev/...`.",
+    "Pegarla en `url-publica.txt` desde Visual Studio Code.",
+    "Guardar `url-publica.txt`."
+  ],
+  "sch_pages_c01_a04": [
+    "Publicar primero el sitio con Pages desde la terminal.",
+    "Abrir la URL generada en el navegador interno.",
+    "Abrir `checklist-post-publicacion.txt` y reemplazar las casillas pendientes `[ ]` por `[x]` o `[X]`.",
+    "Marcar con `[x]` que la URL abre sin errores.",
+    "Marcar que las imágenes cargan y que los estilos se aplican.",
+    "Marcar al menos la revisión de enlaces internos o la prueba desde celular.",
+    "Guardar la lista de verificación."
+  ],
+  "sch_pages_c02_a01": [
+    "Abrir `/Users/Public/Desktop/pages-c02-a01/index.html` en Visual Studio Code.",
+    "Buscar el `h1` actual.",
+    "Cambiarlo para que quede exactamente `<h1>Sitio actualizado</h1>`.",
+    "Guardar `index.html`.",
+    "Validar cuando el cambio quede guardado."
+  ],
+  "sch_pages_c02_a02": [
+    "Abrir el proyecto en Visual Studio Code.",
+    "Editar `index.html` desde Visual Studio Code.",
+    "Agregar dentro del `body` el texto exacto `Cambios listos para publicar`.",
+    "Guardar `index.html`.",
+    "Ejecutar `git init` si el repositorio no está inicializado.",
+    "Ejecutar `git add .`.",
+    "Ejecutar `git commit -m \"Actualizo contenido del sitio\"` o un mensaje descriptivo equivalente."
+  ],
+  "sch_pages_c02_a03": [
+    "Ejecutar `pages publish ciclo-pages` para publicar la versión inicial antes de editar.",
+    "Abrir `index.html`, cambiar el título a `Sitio republicado` y guardar el archivo.",
+    "El repositorio y `origin` ya están configurados. Ejecutar `git add index.html`, crear un commit descriptivo y ejecutar `git push`.",
+    "Abrir la misma URL para comprobar la actualización.",
+    "Guardar `https://estudiante.pages.dev/ciclo-pages` en `url-republicada.txt`."
+  ],
+  "sch_pages_c02_a04": [
+    "Explorar el proyecto en Visual Studio Code sin modificar los archivos del sitio.",
+    "Abrir `reporte-errores.txt`.",
+    "Escribir causas posibles por las que un cambio no aparece en el sitio publicado, como omitir `git add`, el commit o `git push`, o tener una versión anterior en la caché del navegador.",
+    "Explicar cómo comprobar el sitio, por ejemplo con `Ctrl+Shift+R` o `Cmd+Shift+R` para volver a cargar la página.",
+    "Guardar `reporte-errores.txt`."
+  ]
+}

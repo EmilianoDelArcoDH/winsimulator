@@ -14,6 +14,7 @@ describe("Visual Studio Code tutorial", () => {
     expect(steps.map(({ id }) => id)).toEqual([
       "welcome",
       "open-vscode",
+      "select-vscode",
       "create-folder",
       "create-file",
       "open-file",
@@ -31,6 +32,7 @@ describe("Visual Studio Code tutorial", () => {
 
     expect(actionSteps.map(({ id }) => id)).toEqual([
       "open-vscode",
+      "select-vscode",
       "create-folder",
       "create-file",
       "open-file",

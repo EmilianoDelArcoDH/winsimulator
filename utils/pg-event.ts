@@ -1,6 +1,11 @@
 // lib/pg/pg-event.ts
 "use client";
 
+import {
+  getAllowedHostOrigins,
+  isTrustedSolutionInit,
+} from "utils/solutionPermission";
+
 export type PgMeta = { type: "blockly-type"; id: string };
 export type PgEvent = {
   event: string;
@@ -65,14 +70,19 @@ export const waitInit = (timeout = 2000): Promise<string | null> => {
     return Promise.resolve(window.__PG_INIT_DATA__);
 
   return new Promise((resolve) => {
+    const allowedOrigins = getAllowedHostOrigins();
     const to = setTimeout(() => {
       window.removeEventListener("message", handler as any);
       resolve(null);
     }, timeout);
 
-    function handler(e: MessageEvent<any>) {
+    function handler(e: MessageEvent) {
       const d = e.data;
-      if (d?.type === "init" && typeof d.data === "string") {
+      if (
+        window.parent !== window &&
+        isTrustedSolutionInit(e, window.parent, allowedOrigins) &&
+        typeof d.data === "string"
+      ) {
         clearTimeout(to);
         window.removeEventListener("message", handler as any);
         window.__PG_INIT_DATA__ = d.data;
